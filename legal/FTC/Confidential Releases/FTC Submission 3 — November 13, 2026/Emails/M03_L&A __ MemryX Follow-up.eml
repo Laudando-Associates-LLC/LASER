@@ -1,0 +1,356 @@
+Received: from BL1PR12MB5972.namprd12.prod.outlook.com (2603:10b6:208:39b::7)
+ by MW6PR12MB8913.namprd12.prod.outlook.com with HTTPS; Tue, 22 Apr 2025
+ 16:21:12 +0000
+Received: from MW4PR03CA0201.namprd03.prod.outlook.com (2603:10b6:303:b8::26)
+ by BL1PR12MB5972.namprd12.prod.outlook.com (2603:10b6:208:39b::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8678.23; Tue, 22 Apr
+ 2025 16:21:10 +0000
+Received: from CO1PEPF000042AC.namprd03.prod.outlook.com
+ (2603:10b6:303:b8:cafe::25) by MW4PR03CA0201.outlook.office365.com
+ (2603:10b6:303:b8::26) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8655.36 via Frontend Transport; Tue,
+ 22 Apr 2025 16:21:10 +0000
+Authentication-Results: spf=softfail (sender IP is 67.231.154.183)
+ smtp.mailfrom=memryx.com; dkim=fail (body hash did not verify)
+ header.d=memryx.com;dmarc=fail action=none
+ header.from=memryx.com;compauth=none reason=405
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ memryx.com discourages use of 67.231.154.183 as permitted sender)
+Received: from dispatch1-us1.ppe-hosted.com (67.231.154.183) by
+ CO1PEPF000042AC.mail.protection.outlook.com (10.167.243.41) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.20.8655.12
+ via Frontend Transport; Tue, 22 Apr 2025 16:21:09 +0000
+Received: from engine.ppe-hosted.com (unknown [10.110.50.184])
+	by dispatch1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 641816010A
+	for <chris@laudando.com>; Tue, 22 Apr 2025 16:21:08 +0000 (UTC)
+Authentication-Results-Original: ppe-hosted.com; spf=pass
+ smtp.mailfrom=memryx.com; dkim=pass header.d=memryx.com header.s=google;
+ dmarc=pass header.from=memryx.com header.policy=none; 
+X-Virus-Scanned: Proofpoint Essentials engine
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 88522B800CE
+	for <chris@laudando.com>; Tue, 22 Apr 2025 16:21:06 +0000 (UTC)
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-5f6222c6c4cso7380332a12.1
+        for <chris@laudando.com>; Tue, 22 Apr 2025 09:21:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=memryx.com; s=google; t=1745338865; x=1745943665; darn=laudando.com;
+        h=cc:to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=O898jWPFN4WWAA7NEAc77DmGEH+jwMav0FKpwIdec80=;
+        b=VBpzBZbQ/1MGesgafvzYGn14RGz+DGXhkIrgos3a3rYXsV7yazKFaas1F12JhqNGxk
+         hVDCRMfY9y9787Krvh5F27ztQzlSd7eeyS8Zj5cY2S9i11ZFr9+89b2EzAbcEDu57Xo2
+         OvhNdNCjyCbhs2oQWMbqkuGvmZQhHnC5/feXSyscE1u0GSgWCZB7VAZClVck0Ar9bbIq
+         kPRwTN3wyys3LS6A6QaVFdfxWe2465dZqRlSZOPJlpSLxdut85DyLSpTcxj79xt//roL
+         /fOGKB95dEnn9liGfG37DAlueQhqOd/3XKVG/Q8q/Ogm/PFGosVeVq4I6z/weaYTJwkF
+         wmuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1745338865; x=1745943665;
+        h=cc:to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=O898jWPFN4WWAA7NEAc77DmGEH+jwMav0FKpwIdec80=;
+        b=M//Yh/ULstlBt2Ma6ekEHLCy9bYXdQ2Q03Pd1AYB0kWELxUOuMCAiJgcnazU97s3Ib
+         bi8HN4oZFz4+O/JAE+J9N7cQQKLc3y99cT2LTmat8+Jz4dU5ABYJthcuYANkdU4BAQ2B
+         kgzsH0YvaUPzrbrEWbwtyAwqTdGGpNNARvAS3etmFEUib4F1X4MWvI/IDRz10hSlNlq8
+         ngGNA7xECbN2dP4+vRPOyh5rCmnV+fEeEDa9WdXysDHPwrl11eTgRodJ7tnPN4uPcQx5
+         mwcH6KxLVZjWuxcbarhAHDWRClS7q8UEviHrszv5S9pW3gUIQkdsry3Q1Q8FRwJ6+tHe
+         nnzQ==
+X-Gm-Message-State: AOJu0YwcnmN1cGfvuOv5FMbFiMnSXlyl45QXMhsE4FNzWWY69zpZSVbh
+	8yi1NwnJczUmZU+Yl9KZIlj5fhiNSjDWIf3n/EL6uWkmXU530kWpXONJ7wqk3tU0leFInjFhhU8
+	85y4ynHN4wB0zYksEVFUGfwIn+ky0gRVyGKsk+w==
+X-Gm-Gg: ASbGncv4GpAP4Vf3NHPnOS7k4PMJMh6dtPpUSRXWQN7ZCvnw/KF2zwVlwxuEHEG6wFc
+	uMhjCANetg7daOjHIg+2iCy09qK+Ij2dgxZkD6/7H/oo+IFXpSxds/xC8m46X0nLK2cdDTYwnyZ
+	tnfQgpTshwI+SsJXQg6P2okbRvytLlTgsl9zSmT/+jU5fZKphNl6Bzt0E=
+X-Google-Smtp-Source: AGHT+IGOoN80utz09RXaV+3jFrgTDcx5EWsnWs3gYYNuZBTpMAfemMql4XFBGQmEYRZatjsWBQJ7/ZhamQa0Y43sYmM=
+X-Received: by 2002:a17:906:f5a5:b0:acb:6ec0:12ec with SMTP id
+ a640c23a62f3a-acb74b87d49mr1423877266b.35.1745338864762; Tue, 22 Apr 2025
+ 09:21:04 -0700 (PDT)
+From: Chris Stevens <chris.stevens@memryx.com>
+Date: Tue, 22 Apr 2025 09:20:53 -0700
+X-Gm-Features: ATxdqUHxO4d3UkxLIFYE8slRBE4d1hGYY3OYn2580StKo05kbVlobyKYgMFrixg
+Message-ID: <CAMJLxD1ubQA-nmaLuZdDs01_PA1AVFEveWVTTtsoVMVq=mLF+g@mail.gmail.com>
+Subject: L&A // MemryX Follow-up
+To: Jagennath Hari <hari@laudando.com>
+Cc: Chris Laudando <chris@laudando.com>, Federico Magistri <federico@laudando.com>, 
+	Suresh Murugesan <suresh.murugesan@memryx.com>, Kyle Wells <kyle@laudando.com>
+Content-Type: multipart/alternative; boundary="0000000000000c28fc0633605ff2"
+X-MDID: 1745338867-wS6W822Oj7nY
+X-PPE-STACK: {"stack":"us4"}
+X-MDID-I: us4;at1;1745338867;wS6W822Oj7nY;<chris.stevens@memryx.com>;2fc311a4bf4fd341f9c7c36a3815e914
+X-PPE-TRUSTED: V=1;DIR=IN;
+Return-Path: chris.stevens@memryx.com
+X-MS-Exchange-Organization-ExpirationStartTime: 22 Apr 2025 16:21:09.8492
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: 4c7042ef-910a-4dd1-9fbc-08dd81b9b135
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: b756035b-e2a6-4903-9243-45f492d26789:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PEPF000042AC:EE_|BL1PR12MB5972:EE_|MW6PR12MB8913:EE_
+X-MS-Exchange-Organization-AuthSource: CO1PEPF000042AC.namprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id: 4c7042ef-910a-4dd1-9fbc-08dd81b9b135
+X-MS-Exchange-Organization-SCL: -1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|69100299015|43022699015|13003099007|8096899003|4076899003;
+X-Forefront-Antispam-Report: CIP:67.231.154.183;CTRY:US;LANG:en;SCL:-1;SRV:;IPV:NLI;SFV:SFE;H:dispatch1-us1.ppe-hosted.com;PTR:dispatch1-us1.ppe-hosted.com;CAT:NONE;SFS:(13230040)(69100299015)(43022699015)(13003099007)(8096899003)(4076899003);DIR:INB;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Apr 2025 16:21:09.4742
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4c7042ef-910a-4dd1-9fbc-08dd81b9b135
+X-MS-Exchange-CrossTenant-Id: b756035b-e2a6-4903-9243-45f492d26789
+X-MS-Exchange-CrossTenant-AuthSource: CO1PEPF000042AC.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5972
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:03.0771528
+X-MS-Exchange-Processed-By-BccFoldering: 15.20.8655.031
+X-Microsoft-Antispam-Mailbox-Delivery:
+	wl:1;pcwl:1;ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944506478)(944626604)(920097)(811239)(255002)(410001)(930097)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?bjdSWDgycWFCUmlEWWcrTTlBaVc0M1c5RFpHZUJWdTE3YUw4ak8yRS9rR2Ju?=
+ =?utf-8?B?V1dESndzYVFZY2VCeUtkeDJ4dks1dGNLd3FualM5QTQrTkppVlFPdUx1VHNi?=
+ =?utf-8?B?ZW1SSkFCMHlrSHFSdkVzL3hEUTlnVzVaMnArMU9CWG5Ba0xzSisweTByOCtM?=
+ =?utf-8?B?TG5BQkdQYzFuVlhWYlNYMDRGKzBrNmN3am9ic2RkQ3JBWUZJdUJxSDF5dy9O?=
+ =?utf-8?B?R1NoWjJ0dEtHOXRxTWdhZ2pOdnAvUTRaYjkxL2dnMXpjcytnbnd3bjNSSmN6?=
+ =?utf-8?B?c2dQMy9pRVpTaDZFRjdiQ0lQaVZjMXVtVUtlTDVYVU9scDBEUURHQnFaRFI0?=
+ =?utf-8?B?aXR1TXJxb3NHQy9ZNllBTUo4c3JOeE1TRzI2NXBGNHA2elhYNFllZ1pJNFpR?=
+ =?utf-8?B?bmFoR3lDQmRQb3lhVUkvQlZxWkR5UmhpRnAvejFnYngzQmZTdTNHeXBhSUI0?=
+ =?utf-8?B?QXJ2eENQc0cwMWRaVkVKTE5xUGZucjlGNHJCR3hkTWNrWndRWFMzeVhVaC91?=
+ =?utf-8?B?NTNhQmhQMGNOUTZzMklpckxKWXFzcmZzc291M2s0bktJTlkzOG1MdUtTekoz?=
+ =?utf-8?B?TzMxcmpFWlZpajRLaXFVbStDQlhJOUNsTENzdldLYWFpSFFEZWgzbzZFUlh3?=
+ =?utf-8?B?cCtGVWl4cFhxVzNZUlg3Z0ErdFhLOHRoMERwOHVURkx2b01kaS9SU0h0RVZr?=
+ =?utf-8?B?cDFDQU4xc3BwZzNkMWgydDJlcmEzZFR3UDNOZC9IUVZUSWRsTTB2UDZ4VkFw?=
+ =?utf-8?B?ZlpkYksrQS9PaU9pbkNzYUM1aDdFMytFUnJHbkh6dVBRSjloZVVmSHFTRDc4?=
+ =?utf-8?B?QmpZWGRIaEFsNTR5azJvV1lWNUYzQjljWWFZZ1ZDcm0xVzlISjNEWnNHUjVw?=
+ =?utf-8?B?Lyt5bHpabXVlTHhmQTFRbUo3enU2bTJmWGNZZXJESkVUTXd4a0dLNmVQZ3NW?=
+ =?utf-8?B?b2t6akJhT1hxd0VKQlgwYy9Wc2d0MHIwSzBFaE45WUJycHhRYjJ0RUhDd2w5?=
+ =?utf-8?B?YlQveEtlK2FlUkwySlJ2bTd6b0t0bUpNbWlnSXlrOVVvSUY0WGtoVER3eVhO?=
+ =?utf-8?B?cGFYS3lTTnovSDM4VFJMTnY0dWpGYnJzaUJzbnZyZDJqaUVTeWg1SlBDanhy?=
+ =?utf-8?B?U2I1SmdpbkJqVjQvNkVxcDh2SEJPOXNFMytjd2NiODdLZFNKdDV0MlZLV0xD?=
+ =?utf-8?B?WnFhdlIyS2xpM2xlU0xzclh6R2JRM2FHMkNvYlBmcnAyRUxiejNQRGV4a1pa?=
+ =?utf-8?B?Q3Yva1g0KzJuODFTSHZITE9UQjJhSm1ZRzBROHRtUUVhRmVTQ1RYMTEwaElU?=
+ =?utf-8?B?NHRRUjlwTEtxUDI3WlAzTlV3bWRXTEVTN2d4R0h2YzNxRjU3cHZZZkFOTXd4?=
+ =?utf-8?B?R0tYaVB5Z2JEc3ZjVStPR0RKRmc2Qmlxa1pJSjNveTFmVDQzYnRhMFo2RGFZ?=
+ =?utf-8?B?emVDL0JTYlBobG5XSkk1eEw1aXQzN2RhWG5ldzVVZmUvbnMvVFlpbzd2RWo5?=
+ =?utf-8?B?YnJ0NE5ENENraHI0RzFxcGxlaWdwVTg3WnJ5Ulh6VEtXL3hrSXB1aFBVam5q?=
+ =?utf-8?B?ay9Rd1B0b1F4bjgwTlhudGJ4ZER1Z2QySXQwbzV1eWVVTkNuY2srTEtscElr?=
+ =?utf-8?B?VVE0ZDFQSGlPdW5mb25UcHlVZjVOakRNbUd3WmUyUGxpSGxnWjBhWlNOL0R6?=
+ =?utf-8?B?dDZ6dEZjZ0xOUGFBMUo0M29VUkZyQS93VGJnVGJwMkF6WWhhdFhMcmo4NFBY?=
+ =?utf-8?B?aDF0N2l0dWkvZHZhYVlpeXR1L3YrZkkxQjJTSTFyQVkvVkl3ZUdSMUVSTytH?=
+ =?utf-8?B?K0gvTGZOY3dXYTE0MmJYSjVpbXNodGViNWUwUWRTSkJEaVlVRzhhY2p3S1pE?=
+ =?utf-8?B?Z2NzYjB2MUdOaURYS21GTkVXZlNtS0tMMXJkZmdwMWNwSUFDdmRNWnN6TTNx?=
+ =?utf-8?B?cVZMNHlGcHBwZVhHNmFFc29COS8zdVZCeGhickVSWnYrWFBKeHNQeUtPRmZh?=
+ =?utf-8?B?QlJkSHdMbFB6UzVBSlgweFVEdk5TZHlMdFR2T1JkbHRFUTdObUU5Z2s4UStH?=
+ =?utf-8?B?bEhrMnBIbm1JdVkwSGdqZ0s3eEpWRlF5dTY1dnhXNUV6Z0lVY0orUFZybUhI?=
+ =?utf-8?B?Yy9KWVpkV3pRN0oxdlNHakYveTBaSHFMUXBRZDZzdzZUYVNpdWIrRDhJUEVB?=
+ =?utf-8?B?a2hlWmRIR2dIVVFwZ081K3FQSmhlL0p1NHA1TFpsTHcxL2pmUGlSVzhHSDRv?=
+ =?utf-8?B?SVA4djlMOVRXczQ1ZjRYQmZXVG9UVmpQWWZFWHlDZVBQR09sZTcxc3BsR0pq?=
+ =?utf-8?B?MHhwQkdtYmZlNHJCV1dYY3dHNHdncU9lbHc0bm9UYnczR0lhUE1hL25lNThx?=
+ =?utf-8?B?L01uS3FhOHBkaUwwaEE4VDAxUktKUUdWNmxWaXl2OUNLNEFVSlNqOWtoM2li?=
+ =?utf-8?B?VnRvcTlhTHRFRG9zakZKcE4yZCtGQUM4RHdId3JUZjdPT0Zsa0krcjF0Tmg0?=
+ =?utf-8?B?RUpZUkFNd3k3RCtRZ0pGQzFHaWVSVkVZYm0wR2twL0poVytQVGVmS0UweDdn?=
+ =?utf-8?B?OUs5MlJCN1lQd3RjMjdvVjlGa1Rqb2V1WFlEazFnVlJnZGZCa2VPSUtuNmZB?=
+ =?utf-8?B?Wi9BZmdIclBCS25MemRyL0xhOVdqb29IV0lGcmc0Sy9pMlZoOTlrR2VOUGdp?=
+ =?utf-8?Q?1K4c?=
+MIME-Version: 1.0
+
+--0000000000000c28fc0633605ff2
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Content-length: 3457
+
+Hari, it was great to chat last week. A recap of MemryX's differentiation.
+
+MemryX is a fabless semiconductor company with roots at the University of
+Michigan. Our flagship product, the MX3 M.2 AI Accelerator Module
+<https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__memryx.com_products=
+_&d=3DDwIFaQ&c=3DeuGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=3D5JZmaWFVAQ=
+lyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&m=3DE_KLVb3usrFsttHu6ZZgGQO51uXJvTvIN8gQ4=
+WiAmRO_QkjCLGiWXis0Jp3hljiH&s=3Dih_Eh_wby4kZPe3JhiAle7HwWyHW8LB7T4iFl7vnN_8=
+&e=3D>, is fully production-released for inference
+applications. As a companion module, the MX3 dramatically decreases the
+processing load on the host CPU.
+
+Our offering stands out due to its easy-to-use and deploy software, which
+complements our state-of-the-art hardware. Key features of the MX3 include:
+
+
+
+   -
+
+   Flexibility: The MX3 supports a wide range of AI models (2100+)
+   <https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__developer.memryx=
+.com_model-5Fexplorer_models.html&d=3DDwIFaQ&c=3DeuGZstcaTDllvimEN8b7jXrwqO=
+f-v5A_CdpgnVfiiMM&r=3D5JZmaWFVAQlyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&m=3DE_KLV=
+b3usrFsttHu6ZZgGQO51uXJvTvIN8gQ4WiAmRO_QkjCLGiWXis0Jp3hljiH&s=3DDGmI5AXjPed=
+QBd0sbOreuQz5RlU7ehzHH7tZmkUbYfY&e=3D> and
+   frameworks, providing great flexibility in application development and
+   deployment. For more information, please visit our Developer Hub
+   <https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__developer.memryx=
+.com_&d=3DDwIFaQ&c=3DeuGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=3D5JZmaW=
+FVAQlyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&m=3DE_KLVb3usrFsttHu6ZZgGQO51uXJvTvIN=
+8gQ4WiAmRO_QkjCLGiWXis0Jp3hljiH&s=3DeadigebMBEz8F44bxqanseG1IYjnm0l7Usl362o=
+Vjns&e=3D> and Examples
+   <https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__github.com_memry=
+x_MemryX-5FeXamples&d=3DDwIFaQ&c=3DeuGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfi=
+iMM&r=3D5JZmaWFVAQlyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&m=3DE_KLVb3usrFsttHu6ZZ=
+gGQO51uXJvTvIN8gQ4WiAmRO_QkjCLGiWXis0Jp3hljiH&s=3DJ1FfXApFzRzxxO-S8pbKn_Hfr=
+ke9upcIguKAziv3BZs&e=3D> page
+
+   -
+
+   Superior Energy Efficiency: The MX3 delivers high performance with lower
+   power consumption, reducing operational costs and environmental impact.
+
+   -
+
+   Scalability: Architecture designed for seamless integration and
+   expansion.
+
+
+The Model eXplorer page ( HERE
+<https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__developer.memryx.co=
+m_model-5Fexplorer_models.html&d=3DDwIFaQ&c=3DeuGZstcaTDllvimEN8b7jXrwqOf-v=
+5A_CdpgnVfiiMM&r=3D5JZmaWFVAQlyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&m=3DE_KLVb3u=
+srFsttHu6ZZgGQO51uXJvTvIN8gQ4WiAmRO_QkjCLGiWXis0Jp3hljiH&s=3DDGmI5AXjPedQBd=
+0sbOreuQz5RlU7ehzHH7tZmkUbYfY&e=3D> ) is just
+fantastic! At MemryX, we do not maintain a curated model zoo which limits
+customers choice. Instead, we recommend customers choose/train their own
+model(s) and use MemryX automated tools to generate executable DFP files (
+.dfp =3D =E2=80=9Cdataflow program=E2=80=9D). Our automated tools do not mo=
+dify original
+source models (e.g. no pruning, no distillation, etc.) and do not require
+any retraining (or any dataset) to maintain high accuracy. Instead, our
+tools compile models as they were trained, resulting in dataflow programs
+that execute with high accuracy and high utilization of available hardware.
+
+Upon review let's arrange a follow-up to discuss next steps, and how we can
+push into the market together and make some noise.
+Thanks,
+Chris
+--
+
+--0000000000000c28fc0633605ff2
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Content-length: 8415
+
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"><d=
+iv dir=3D"ltr"><div>Hari, it was great to chat last week. A recap&nbsp;of M=
+emryX's differentiation.</div><div><br></div><div><div><span style=3D"color=
+:rgb(0,0,0);font-family:arial,sans-serif;letter-spacing:0.2px">MemryX is a =
+fabless semiconductor company with roots at the University of Michigan. Our=
+ flagship product, the&nbsp;</span><a href=3D"https://urldefense.proofpoint=
+.com/v2/url?u=3Dhttps-3A__memryx.com_products_&amp;d=3DDwMFaQ&amp;c=3DeuGZs=
+tcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&amp;r=3D5JZmaWFVAQlyv9w7Hbxe4RAcYw0Y=
+DvikeUfIU96Dvj4&amp;m=3DE_KLVb3usrFsttHu6ZZgGQO51uXJvTvIN8gQ4WiAmRO_QkjCLGi=
+WXis0Jp3hljiH&amp;s=3Dih_Eh_wby4kZPe3JhiAle7HwWyHW8LB7T4iFl7vnN_8&amp;e=3D"=
+ target=3D"_blank" style=3D"font-family:arial,sans-serif;letter-spacing:0.2=
+px">MX3 M.2 AI Accelerator Module</a><span style=3D"color:rgb(0,0,0);font-f=
+amily:arial,sans-serif;letter-spacing:0.2px">, is fully production-released=
+ for inference applications. As a companion module, the MX3 dramatically de=
+creases the processing load on the host CPU.</span></div><div><br></div><di=
+v><div><font color=3D"#000000" face=3D"arial, sans-serif"><span style=3D"le=
+tter-spacing:0.2px">Our offering stands out due to its easy-to-use and depl=
+oy software, which complements our state-of-the-art hardware. Key features =
+of the MX3 include:</span><br></font><blockquote style=3D"margin:0px 0px 0p=
+x 40px;border:none;padding:0px"><div><div><div><div style=3D"letter-spacing=
+:0.2px"><font face=3D"arial, sans-serif" color=3D"#000000"><br></font></div=
+></div></div></div></blockquote><div><div><div><div><ul style=3D"margin-top=
+:0px;margin-bottom:0px"><li style=3D"margin-left:15px;list-style-type:disc;=
+background-color:transparent;font-variant-numeric:normal;font-variant-east-=
+asian:normal;font-variant-alternates:normal;vertical-align:baseline"><p rol=
+e=3D"presentation" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0=
+pt"><font face=3D"arial, sans-serif" color=3D"#000000"><span style=3D"backg=
+round-color:transparent;font-variant-numeric:normal;font-variant-east-asian=
+:normal;font-variant-alternates:normal;vertical-align:baseline"><span style=
+=3D"background-color:transparent;font-variant-numeric:normal;font-variant-e=
+ast-asian:normal;font-variant-alternates:normal;vertical-align:baseline">Fl=
+exibility: The MX3 supports a wide range of AI models</span><a href=3D"http=
+s://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__developer.memryx.com_mod=
+el-5Fexplorer_models.html&amp;d=3DDwMFaQ&amp;c=3DeuGZstcaTDllvimEN8b7jXrwqO=
+f-v5A_CdpgnVfiiMM&amp;r=3D5JZmaWFVAQlyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&amp;m=
+=3DE_KLVb3usrFsttHu6ZZgGQO51uXJvTvIN8gQ4WiAmRO_QkjCLGiWXis0Jp3hljiH&amp;s=
+=3DDGmI5AXjPedQBd0sbOreuQz5RlU7ehzHH7tZmkUbYfY&amp;e=3D" target=3D"_blank" =
+style=3D"text-decoration-line:none">&nbsp;(2100+)</a><span style=3D"backgro=
+und-color:transparent;font-variant-numeric:normal;font-variant-east-asian:n=
+ormal;font-variant-alternates:normal;vertical-align:baseline">&nbsp;and fra=
+meworks, providing great flexibility in application development and deploym=
+ent. For more information, please visit our</span><a href=3D"https://urldef=
+ense.proofpoint.com/v2/url?u=3Dhttps-3A__developer.memryx.com_&amp;d=3DDwMF=
+aQ&amp;c=3DeuGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&amp;r=3D5JZmaWFVAQly=
+v9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&amp;m=3DE_KLVb3usrFsttHu6ZZgGQO51uXJvTvIN8g=
+Q4WiAmRO_QkjCLGiWXis0Jp3hljiH&amp;s=3DeadigebMBEz8F44bxqanseG1IYjnm0l7Usl36=
+2oVjns&amp;e=3D" target=3D"_blank" style=3D"text-decoration-line:none"><spa=
+n style=3D"background-color:transparent;font-variant-numeric:normal;font-va=
+riant-east-asian:normal;font-variant-alternates:normal;vertical-align:basel=
+ine">&nbsp;</span><span style=3D"background-color:transparent;font-variant-=
+numeric:normal;font-variant-east-asian:normal;font-variant-alternates:norma=
+l;text-decoration-line:underline;vertical-align:baseline">Developer Hub</sp=
+an></a><span style=3D"background-color:transparent;font-variant-numeric:nor=
+mal;font-variant-east-asian:normal;font-variant-alternates:normal;vertical-=
+align:baseline">&nbsp;and</span><a href=3D"https://urldefense.proofpoint.co=
+m/v2/url?u=3Dhttps-3A__github.com_memryx_MemryX-5FeXamples&amp;d=3DDwMFaQ&a=
+mp;c=3DeuGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&amp;r=3D5JZmaWFVAQlyv9w7=
+Hbxe4RAcYw0YDvikeUfIU96Dvj4&amp;m=3DE_KLVb3usrFsttHu6ZZgGQO51uXJvTvIN8gQ4Wi=
+AmRO_QkjCLGiWXis0Jp3hljiH&amp;s=3DJ1FfXApFzRzxxO-S8pbKn_Hfrke9upcIguKAziv3B=
+Zs&amp;e=3D" target=3D"_blank" style=3D"text-decoration-line:none"><span st=
+yle=3D"background-color:transparent;font-variant-numeric:normal;font-varian=
+t-east-asian:normal;font-variant-alternates:normal;vertical-align:baseline"=
+>&nbsp;</span><span style=3D"background-color:transparent;font-variant-nume=
+ric:normal;font-variant-east-asian:normal;font-variant-alternates:normal;te=
+xt-decoration-line:underline;vertical-align:baseline">Examples</span></a><s=
+pan style=3D"background-color:transparent;font-variant-numeric:normal;font-=
+variant-east-asian:normal;font-variant-alternates:normal;vertical-align:bas=
+eline">&nbsp;page<br><br></span></span></font></p></li><li style=3D"margin-=
+left:15px;list-style-type:disc;background-color:transparent;font-variant-nu=
+meric:normal;font-variant-east-asian:normal;font-variant-alternates:normal;=
+vertical-align:baseline"><p role=3D"presentation" style=3D"line-height:1.38=
+;margin-top:0pt;margin-bottom:0pt"><span style=3D"background-color:transpar=
+ent;font-variant-numeric:normal;font-variant-east-asian:normal;font-variant=
+-alternates:normal;vertical-align:baseline"><font face=3D"arial, sans-serif=
+" color=3D"#000000">Superior Energy Efficiency: The MX3 delivers high perfo=
+rmance with lower power consumption, reducing operational costs and environ=
+mental impact.<br><br></font></span></p></li><li style=3D"margin-left:15px;=
+list-style-type:disc;background-color:transparent;font-variant-numeric:norm=
+al;font-variant-east-asian:normal;font-variant-alternates:normal;vertical-a=
+lign:baseline"><p role=3D"presentation" style=3D"line-height:1.38;margin-to=
+p:0pt;margin-bottom:0pt"><font face=3D"arial, sans-serif" color=3D"#000000"=
+><span style=3D"background-color:transparent;font-variant-numeric:normal;fo=
+nt-variant-east-asian:normal;font-variant-alternates:normal;vertical-align:=
+baseline">Scalability:&nbsp;</span><span style=3D"background-color:transpar=
+ent">Architecture designed for seamless integration and expansion.</span></=
+font></p></li></ul><font color=3D"#000000" face=3D"arial, sans-serif"><br><=
+/font></div></div></div></div></div><div><font face=3D"arial, sans-serif" c=
+olor=3D"#000000">The Model eXplorer page (&nbsp;<a href=3D"https://urldefen=
+se.proofpoint.com/v2/url?u=3Dhttps-3A__developer.memryx.com_model-5Fexplore=
+r_models.html&amp;d=3DDwMFaQ&amp;c=3DeuGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnV=
+fiiMM&amp;r=3D5JZmaWFVAQlyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&amp;m=3DE_KLVb3us=
+rFsttHu6ZZgGQO51uXJvTvIN8gQ4WiAmRO_QkjCLGiWXis0Jp3hljiH&amp;s=3DDGmI5AXjPed=
+QBd0sbOreuQz5RlU7ehzHH7tZmkUbYfY&amp;e=3D" target=3D"_blank">HERE</a>&nbsp;=
+) is just fantastic! At MemryX, we do not maintain a curated model zoo whic=
+h limits customers choice. Instead, we recommend customers choose/train the=
+ir own model(s) and use MemryX automated tools to generate executable DFP f=
+iles (<code style=3D"box-sizing:border-box;border-color:rgb(72,86,107);bord=
+er-style:solid;border-width:0.625px;border-radius:0.25rem;padding:0.1rem 0.=
+25rem"><span style=3D"box-sizing:border-box">.dfp</span></code>&nbsp;=3D =
+=E2=80=9Cdataflow program=E2=80=9D).&nbsp;Our automated tools do not modify=
+ original source models (e.g. no pruning, no distillation, etc.) and do not=
+ require any retraining (or any dataset) to maintain high accuracy. Instead=
+, our tools compile models as they were trained, resulting in dataflow prog=
+rams that execute with high accuracy and high utilization of available hard=
+ware.</font></div></div><br class=3D"gmail-Apple-interchange-newline"></div=
+><div>Upon review let's arrange a follow-up to discuss next steps, and how&=
+nbsp;we can push into the market together and make some noise.</div><div>Th=
+anks,<br>Chris</div><span class=3D"gmail_signature_prefix">-- </span><br><d=
+iv dir=3D"ltr" class=3D"gmail_signature" data-smartmail=3D"gmail_signature"=
+><div dir=3D"ltr"><img width=3D"420" height=3D"140" src=3D"https://ci3.goog=
+leusercontent.com/mail-sig/AIorK4zMaXq5YhLg7CsVW7QUhY7ranw8Ny7ZbbgGI42ky8Sx=
+JL8NOg3apMkbglsLT7ZN4RGAwKUXh3z-tbfS"><br></div></div></div>
+
+--0000000000000c28fc0633605ff2--

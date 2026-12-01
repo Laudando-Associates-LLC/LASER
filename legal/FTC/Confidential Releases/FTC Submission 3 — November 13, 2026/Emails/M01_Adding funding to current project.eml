@@ -1,0 +1,340 @@
+Received: from CY8PR12MB7588.namprd12.prod.outlook.com (2603:10b6:930:9b::7)
+ by MW6PR12MB8913.namprd12.prod.outlook.com with HTTPS; Mon, 7 Oct 2024
+ 22:46:13 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=UJTlDW8DOhc1B8ceqZkl2zMWljnxSXstUEdwr6mK7QypfEA/R6Lkwqjh7CFG8UliWe2PcUeqquzdHVYiwOoDCX3SuahLrVSaAM9WikrOQ6bGX1SGJ4Qjs93kOmPH4ug3pFJatkII1gGKBeQ8OuwHqphHNdkd7Ki6qeThlkAfGCkQo4f6xIa5nzN/p1ek9SR0da3NJcm7gBY8jFQH2C5QHTBuzflmnZb3w3KN33X86aA79hzLpL87cJjx9rSkIbE6hEuA/uyIMwYab++dLqfbIJDDC2ZGdgJBqYa1KieqG18cV/J0E1GX9bgcGBM0+neYuL6NsLkl2GYGp05Hk/+VgA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=AA0QxBky5li39rSHJJMNz8owOo4qRKzpebh2iHEgFLo=;
+ b=kM2YOcGNBoQGTCPG4pHif+VWP8A1mMO7dUcXsfxUumI/ApjhPLL6RYSru3isvb4fYaSPnbFjFy6bxMkZw7Q9WJ2/NsQ6lUAYhX3qfSzylXPoMaUdpdGCZ98kXZthJCecLdKjiXHQZYoFpTvvB3Y3NRsIm7G3W7loQ3GC9qkB5dicPG+8zosNDwwQbKvlHvJCn9q7ARNbslgV7Ba6x2X8zBGSc+pfLk5gaBqjROeFh78eqmWnkJW+EV80m8VKtkF2qZG/hwS7DQgwandziWw8k6RPiRvmIej5ZHwcaawHwbwhxCpP/sGgGE4ZDp6rm/iHNyRzGvgvb9n9z6qVrp5WZw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=softfail (sender ip
+ is 67.231.154.164) smtp.rcpttodomain=laudando.com smtp.mailfrom=corteva.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=corteva.com;
+ dkim=pass (signature was verified) header.d=corteva.com; dkim=pass (signature
+ was verified) header.d=corteva.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=corteva.com] dkim=[1,1,header.d=corteva.com]
+ dmarc=[1,1,header.from=corteva.com])
+Received: from SA1PR02CA0021.namprd02.prod.outlook.com (2603:10b6:806:2cf::20)
+ by CY8PR12MB7588.namprd12.prod.outlook.com (2603:10b6:930:9b::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8026.22; Mon, 7 Oct
+ 2024 22:46:11 +0000
+Received: from SN1PEPF00026367.namprd02.prod.outlook.com
+ (2603:10b6:806:2cf:cafe::dc) by SA1PR02CA0021.outlook.office365.com
+ (2603:10b6:806:2cf::20) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8026.23 via Frontend
+ Transport; Mon, 7 Oct 2024 22:46:11 +0000
+Authentication-Results: spf=softfail (sender IP is 67.231.154.164)
+ smtp.mailfrom=corteva.com; dkim=pass (signature was verified)
+ header.d=corteva.com;dkim=pass (signature was verified)
+ header.d=corteva.com;dmarc=pass action=none
+ header.from=corteva.com;compauth=pass reason=100
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ corteva.com discourages use of 67.231.154.164 as permitted sender)
+Received: from dispatch1-us1.ppe-hosted.com (67.231.154.164) by
+ SN1PEPF00026367.mail.protection.outlook.com (10.167.241.132) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.20.8048.13
+ via Frontend Transport; Mon, 7 Oct 2024 22:46:10 +0000
+Authentication-Results-Original: ppe-hosted.com; spf=pass
+ smtp.mailfrom=corteva.com; dkim=pass header.d=corteva.com header.s=pps1;
+ dkim=pass header.d=corteva.com header.s=selector1; dmarc=pass
+ header.from=corteva.com header.policy=none; 
+X-Virus-Scanned: Proofpoint Essentials engine
+Received: from mx0b-0024af01.pphosted.com (mx0b-0024af01.pphosted.com [148.163.153.139])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id C25C980074
+	for <chris@laudando.com>; Mon,  7 Oct 2024 22:46:08 +0000 (UTC)
+Received: from pps.filterd (m0101479.ppops.net [127.0.0.1])
+	by mx0a-0024af01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 497KdLu7005625
+	for <chris@laudando.com>; Mon, 7 Oct 2024 18:46:08 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=corteva.com; h=
+	content-type:date:from:message-id:mime-version:subject:to; s=
+	pps1; bh=AA0QxBky5li39rSHJJMNz8owOo4qRKzpebh2iHEgFLo=; b=X4GkIb0
+	O9x8szi2avMbv8hqK8a+vNZLRHS1/YKnM4KQQiXdSvMiEfG2uQN/EiNhbYopV8va
+	mMtYxKOUuqA8FlzqAC0zJjRLslPwD7xgxU7Clxt8ewTtj/feokCqR/JjwanjAROf
+	lKqlxMsmYymAZW080s3pDol2saA4ml/glNb1xVEjF+qq1yuH96mwqsBgLjTqF4o1
+	9W/2aircSlZtL9DeZO2yMaayFndOpZaSjQsr+02zIc5yNQmsqJmflNmGx/UUvboG
+	TAidP/IDcY/6cKPxJlRSDj8wuLYtD2LKjudhQ04W8TLgzpw2WlFumf2Ad6fnruzx
+	QbrzxJXlAS7ODiw==
+Received: from nam11-bn8-obe.outbound.protection.outlook.com (mail-bn8nam11lp2169.outbound.protection.outlook.com [104.47.58.169])
+	by mx0a-0024af01.pphosted.com (PPS) with ESMTPS id 4233c5q37k-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+	for <chris@laudando.com>; Mon, 07 Oct 2024 18:46:08 -0400 (EDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hJKHeUitpsaSgaoCkVVoBdoikxhmMta22ION/e+0D+BcuZUnOSPXtGHzUXzlPFakcT53JN+mX2/9H/jGyQ/ljMTtCWTBhtr20vSuu+Ibdye3cJOSB7s3Rmnnpu/+NuhtKcuh1C6mekus7Q1Nug6YokIdNct3IZy5XPQluDn8/DHioobNV6s4h/n5V47onh0E6kUnjRjpOyCRg4hDNFylDLiYZsGk70B76UwOPtxoU0+YQjQDleSCVTy62Micx8mapu+q82VSqNNj/sqb3aEr3XEjLB+b4L3FeBSXPeLazYO6s3B2ej6DnZgEs7Bzi4Wv9gnJswpWCUTOb8J7Wvi3Xw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=AA0QxBky5li39rSHJJMNz8owOo4qRKzpebh2iHEgFLo=;
+ b=RQs27g+h7WcnSAHoTdn94UpPRY4eLAHby/LUyHMLjhb1UTlpmd5Clgyq12Xab0MzqNf1bj+l1Gh2gy/SNNo+wbpDOv9miQ0xNjdyvYzOk7XVoqkTw+MxQywTS8bn2lz/7cKzjtOLHdlrnM18z2gOuZSe08CmhGvTeywN/7su8DfSWvuILyRbzg2WZLQa76pA/dz5NKzfCKndpzTmncb9+1a8HOwsUI937OGRJssfSGZiV+aE3ayzqpFZFq7+APyd+KOLBA+f8EocyF8nEccMl6zwd4+gVCiSdJs+BNcDNwjQjiMbHdcM3YvGKjaMUs8E37baz/Z/txAHU92O9MvGjA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=corteva.com; dmarc=pass action=none header.from=corteva.com;
+ dkim=pass header.d=corteva.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=corteva.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=AA0QxBky5li39rSHJJMNz8owOo4qRKzpebh2iHEgFLo=;
+ b=TmveJ5LyCL05JYoOUdZdgUIKPc4Z1hESRrF4LjGMjOYDZUKaL5iK0/ZTi3FfvdwHZcA6P2fF+QGnM+Ome3F06OxY8riLiDLxEHJnQHSkuDoH6U6S3eLyBEw/hNfL4XAYLxPBZ3gAYOxxtlwUPnGSgYQdbOulCLgRD4+ZzrxZ76S1WC4zKldJz/ppczl4fNj8hr2MtbmivGxvt4pYPhLNVgJTFgrtD0FN7U7yfntrj8z/owaZjIf/m1OIPXVy+DPXEFzMOQdddtXeWk6C5t1SRmg2nHjix08eTMDpXwVXILdHhtUp4aauYG0SL9qXbRd1I612Mgb+SQOjdmo1rE664w==
+Received: from SA1PR17MB4818.namprd17.prod.outlook.com (2603:10b6:806:19d::15)
+ by DS0PR17MB6411.namprd17.prod.outlook.com (2603:10b6:8:df::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8026.23; Mon, 7 Oct
+ 2024 22:46:04 +0000
+Received: from SA1PR17MB4818.namprd17.prod.outlook.com
+ ([fe80::4de2:20d0:d623:3618]) by SA1PR17MB4818.namprd17.prod.outlook.com
+ ([fe80::4de2:20d0:d623:3618%6]) with mapi id 15.20.8026.020; Mon, 7 Oct 2024
+ 22:45:58 +0000
+From: "Linares, Julien" <julien.linares@corteva.com>
+To: Chris Laudando <chris@laudando.com>
+Subject: Adding funding to current project
+Thread-Topic: Adding funding to current project
+Thread-Index: AdsZCfkSXgo28/y+RwCCBF9YF0Vavg==
+Date: Mon, 7 Oct 2024 22:45:58 +0000
+Message-ID: <SA1PR17MB4818405148358BE798AC0AD39C7D2@SA1PR17MB4818.namprd17.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: SA1PR17MB4818:EE_|DS0PR17MB6411:EE_|SN1PEPF00026367:EE_|CY8PR12MB7588:EE_|MW6PR12MB8913:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0944c78e-8253-448d-a479-08dce721d72f
+x-ld-processed: 3e20ecb2-9cb0-4df1-ad7b-914e31dcdda4,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|1800799024|366016|376014|38070700018;
+X-Microsoft-Antispam-Message-Info-Original: =?us-ascii?Q?BtF8nTpQ9L86rw+UM2H/ifog1+W3/wPKQtC6dgWucI4HSzc1Ls42KI3KItyS?=
+ =?us-ascii?Q?7swjmnRUjP0y1cue1fCSLHc31ByRDZoblAz3CYaEVNB76fYEyaQx88YR1chX?=
+ =?us-ascii?Q?y1thS4uCjnW8iW9fo9mgKlStM2XqjZDLd/OUExVSjH/vYsVtPCRrnzvnR2ol?=
+ =?us-ascii?Q?Tmlo8q2jW/QMvkFB8AetJj1YCBNBVMQP76WUDTgLXf6l8maHPowBqEvFvnbb?=
+ =?us-ascii?Q?jsvALD8G9iRe9+mg2Tte6p2PABpD5N/E+sB4JodyDZfJlNNcl85iTa31omh7?=
+ =?us-ascii?Q?t7zkIB4TzOl1Nn6oStDw0ytPY2WhfqAzIUHfmSEAMzI0uzmzCefnI+oANye6?=
+ =?us-ascii?Q?ZESgUR02s/ADiREAMraRiEG7c91I3L/MirdLUhKUKChIq7Lnt/jxMamT0L0y?=
+ =?us-ascii?Q?MMfFk0X8b/an3pS6bic0OylKuZyQWk48q1f8V/OeXDYz0yXYsicaTcjWZ17N?=
+ =?us-ascii?Q?OxAzqnS5lDB6Kz3RjZk3xnV8PwW29LX++DkCJ9aoPBIv//iPZUwWnwq/8dBm?=
+ =?us-ascii?Q?e7RNZ6b9U5muzprfL0EVPPEIvNvYUUHQ7V2KNAqxTGvRP4zQcZ4iKAy4bqrS?=
+ =?us-ascii?Q?8U8A1ZmdFvbwBeDdPEj5H59Nw16nDwgoOtDbdg0HKAVl7/s+5Lj1d/kfXT/5?=
+ =?us-ascii?Q?i1mQQtq490RKXKpJ/PX6UYCAgSbG4LhdEanJwfEa5wDBTZZ8F0x7pSw0wNtn?=
+ =?us-ascii?Q?I9V90SGO4V1KzYduACgSLCc9wb0VsoK2+XKFXgwhE1s6IK/KLJvbTIP5xjSP?=
+ =?us-ascii?Q?gbY2H5MEl58yaiMwMD1P+Z5bQfuAwLLmjNYrYOK9uvb9JFJ/3X1Xo4+AfcPs?=
+ =?us-ascii?Q?2y76b5p4vwyAWwiNnXnlEktRzckZYBZQrG5VuRYPFYOAYQtK4GZskB82qX0n?=
+ =?us-ascii?Q?6WDy/TuJr/LgkoBEreuC7vaBc/fsK8rIAgRhhsvsWR8s0nccTvZjp9HHC3Ou?=
+ =?us-ascii?Q?/mVhtbINLlknwtADgvJgg4aLBCHIh03X/CSWMVeOAdIlFL3PnpKbwSJ16Ye3?=
+ =?us-ascii?Q?D/+7x23uVy916oFLj2ymxh341zzz8wfDkhS+gIFrBS9kciptbhJyFtatYQK9?=
+ =?us-ascii?Q?eQCmrnwkKbIGDo4CauAxdFf1IkPqvRSi5pGngd3vQjrh9TuxPvKwqZW7wn+V?=
+ =?us-ascii?Q?HQMiEDIP8F9SHDSh9JuDd4yygiOzWDH9hZKH0XQ6WTWQPn3HPw8htwrtA08T?=
+ =?us-ascii?Q?ZRaopZs4pE03qtiX+XDRHxs/hHbWBcOKUKarmssCXa8w55+/63VBNyAi97a6?=
+ =?us-ascii?Q?PnCyDBVjMlo4/cz2Yoa3orFObByhX9VPdIxr3yEOFO8bs6EsXX8/dLb8nrc1?=
+ =?us-ascii?Q?4PtgjjKd+PN0zywUi+Zd8YD6?=
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR17MB4818.namprd17.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(38070700018);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-Original-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-Original-0: =?us-ascii?Q?5H61AFgeBNk8tEwyigacMpsyUcMgKbU4evxJ2+gKCrXrOid86CbLmv8eyqQQ?=
+ =?us-ascii?Q?WoV60iNuzpo2ni+XXqkJB/E0tiquSozrT87GL7WuAjiY4XflFn1rNcQibzBH?=
+ =?us-ascii?Q?H2U5d4QGNcAHHICh14vgJ4HgrtYY/O99oTLCJ88mOTJ3mYGI8b8HpR15he59?=
+ =?us-ascii?Q?pwf8K+UUO7DlLN3XKRXOg3UsDFfER1pVKY9Lj2YwLgpn0ZYW4CnVc8CdgBPN?=
+ =?us-ascii?Q?dMgtleITvfLtK5D/5/rB2QvLSEz713oCu4NFBD4CIewZXcKZWlFXkRvHx7F0?=
+ =?us-ascii?Q?tejKr+3lmoHSThVIkXGnG1ztlex/VnAXpq5qyrMPCTBWvNaGKlidW6Hocizd?=
+ =?us-ascii?Q?wymaW5nyzTZ2l4uFS+y4wOMGRahDvOZ6YsOHA3TR8AuGnx9Vl7l+c652FxbJ?=
+ =?us-ascii?Q?qjHYdy6XLRUT9pcowr4emScpV5LUeudlW1ilW+J82UqPWFhJHhPO01gjMwZ/?=
+ =?us-ascii?Q?79qy+zxDSxzPYojFwdTjw9WB2gVW9sHo01P+ChXfY48GnjKLJgz2JX+nqRW1?=
+ =?us-ascii?Q?x4it0c+/HZG2W9f3mPV287yEjYK8SuDqlo21mC7wvSedakMNJ4ZCMaKC8ifl?=
+ =?us-ascii?Q?Jse56FnoQp9sfgc+YqaCRerIIiKC2W8OCvK36L9mSXkl0nRvj/ZmmgSW1woq?=
+ =?us-ascii?Q?4t6hpLWqlW8oZgdkRxbMg958gHigERk1j9hXY7W8dUzVZUmarww9+c7iCok9?=
+ =?us-ascii?Q?Pe3JU4iaxVJpBifI7SE/xyBYJvQZrWXTdXBy0gZMkO/QjLVaN/p0KE1fRsT1?=
+ =?us-ascii?Q?7TnfJFDBbuYXoyMZDgeQpZzPqJkgIHK9l4Jf9HPOJy0JgD4A3aAWIV8fkK/v?=
+ =?us-ascii?Q?MpIhAN/tWvwh12GCxIY25UD2kPHPFrg0hrpOYJ+C8C0w+vWPxvEQm1/mMqfw?=
+ =?us-ascii?Q?sFjZwye2K0zYp7+dOrnPWiIjyuD2YdKghRaY1wccrRj0eej2GcP0LuKQBtn/?=
+ =?us-ascii?Q?H3Uo/YOekkb0RpjdAi/H53IDeh3GCwjP/uah8Btw3FtN+gaBhZqYaQw8mids?=
+ =?us-ascii?Q?3gAD5+OJ4P1nbkGK6hdCLYRWqxxGyUtb5dTTGaFDgylufvPCpArWsbGOcwKc?=
+ =?us-ascii?Q?EezAx/seD6v91J/L+EN4M3ZCqsIdDERmTUFmz2AmB/82S9fpkY0Mx7Kg+gyD?=
+ =?us-ascii?Q?N7ez53l/IVUBkH1HTR4WSoI/8WgsiHtDtaX1xKGe3fDvChgVNT+BR0JuJa5g?=
+ =?us-ascii?Q?T+pw2WZaFaxbTCcz3a4DfcICSkl9MgFeTLu5fhQUAEZs4ocyJWygcSJ1CThX?=
+ =?us-ascii?Q?8rzqkB9jZ/6EEnfwMHp4rxyt4b07+7y3D5EmHeqOtTIrw8sqxbUlliuM7z58?=
+ =?us-ascii?Q?q9KUyFrFMAillIiVLqPcOr+OyErweuRssc94Gv//+vAk59zSnTcHUFcVi9qx?=
+ =?us-ascii?Q?su+C+tfwovrYCWKv5A+drXxNd5UMlAc6PGZwIdEG8aAg+5epHH1h5D9bCWk3?=
+ =?us-ascii?Q?XonWzlDEC3KORlX9OManP6fIIjiNYs7qCbqgD3PQXYH0L3knHo5xNrVdJsH7?=
+ =?us-ascii?Q?lSykNu0pIPmmyi+bXHDcbpIYcszqsUJ4rCB2bAyB9/XdK3nG4qbw58U13EO3?=
+ =?us-ascii?Q?yyRmBAqw4Grfj29w/qtdApHoUDHZ3XyxdzUzT7r9?=
+Content-Type: multipart/alternative;
+	boundary="_000_SA1PR17MB4818405148358BE798AC0AD39C7D2SA1PR17MB4818namp_"
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR17MB6411
+X-Proofpoint-ORIG-GUID: flhjs1VUl0iMw-qJoHMVFHBHB2VMXQ3f
+X-Proofpoint-GUID: flhjs1VUl0iMw-qJoHMVFHBHB2VMXQ3f
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1051,Hydra:6.0.680,FMLib:17.12.62.30
+ definitions=2024-10-05_02,2024-10-04_01,2024-09-30_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 impostorscore=0 suspectscore=0
+ bulkscore=0 clxscore=1015 phishscore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 mlxscore=0 malwarescore=0 mlxlogscore=871 adultscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.19.0-2409260000
+ definitions=main-2410070156
+X-MDID: 1728341169-ozvCo2tG81Xy
+X-MDID-I: us4;at1;1728341169;ozvCo2tG81Xy;<prvs=00106b2195=julien.linares@corteva.com>;2fc311a4bf4fd341f9c7c36a3815e914
+X-PPE-TRUSTED: V=1;DIR=IN;
+Return-Path: prvs=00106b2195=julien.linares@corteva.com
+X-MS-Exchange-Organization-ExpirationStartTime: 07 Oct 2024 22:46:10.9928
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: 0944c78e-8253-448d-a479-08dce721d72f
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: b756035b-e2a6-4903-9243-45f492d26789:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: SN1PEPF00026367.namprd02.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Exchange-Organization-AuthSource: SN1PEPF00026367.namprd02.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id-Prvs: b84a8b0a-374c-4439-0173-08dce721cffb
+X-MS-Exchange-Organization-SCL: 1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|35042699022;
+X-Forefront-Antispam-Report: CIP:67.231.154.164;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:dispatch1-us1.ppe-hosted.com;PTR:dispatch1-us1.ppe-hosted.com;CAT:NONE;SFS:(13230040)(35042699022);DIR:INB;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Oct 2024 22:46:10.6803
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0944c78e-8253-448d-a479-08dce721d72f
+X-MS-Exchange-CrossTenant-Id: b756035b-e2a6-4903-9243-45f492d26789
+X-MS-Exchange-CrossTenant-AuthSource: SN1PEPF00026367.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7588
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:02.8651605
+X-MS-Exchange-Processed-By-BccFoldering: 15.20.8026.020
+X-Message-Flag: Flag for follow up
+X-Microsoft-Antispam-Mailbox-Delivery:
+	ucf:0;jmr:0;auth:0;dest:I;ENG:(910001)(944506478)(944626604)(920097)(930097)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?Windows-1252?Q?klueEV9JXwctkZ8agKZZci1LPFJN0Ncynga0cwCdvgrEJf7FGukyen7R?=
+ =?Windows-1252?Q?P0ELwLjt/xcS9cYTlCQ1TI9ny7gzd1DIUsb2hA9h1VkRUqZhXUMxqjhc?=
+ =?Windows-1252?Q?C6Lw6O1WBdmzdhWEHksIUApQ+LxZvllsS+DbDJUU4PpHWNX1n7YCVRGG?=
+ =?Windows-1252?Q?9gys4kZkTYlMUD+Htuu9CLzMvH+kydZEXcBRoPkzHwmjxT3DK3oyVrbx?=
+ =?Windows-1252?Q?JZkXfa3rVGHvkNk5+2gPnI/5P0Wl6Tt2VvQqGes0x07EtIUFWUSI10Ub?=
+ =?Windows-1252?Q?oT9uAlaJzUcYrSBkeccrvymVeVsbcR0HRYqr/EhaY5dpg8MtKfAzvTIL?=
+ =?Windows-1252?Q?q1tXXFrspK+Q0hxMdmrcbCrMpP4KhU72ZKinfHORzI22uGBh+H1WoffA?=
+ =?Windows-1252?Q?47kQXUdfInso5pcvWbKy08qb6wv7uDUOzan+LwwRaqMOB8czY5m+4dvV?=
+ =?Windows-1252?Q?YyCZ6V50XHlakTWg7g0zomFgVAthsvwhxMiI4i07URuUCdF3C8W0tBNX?=
+ =?Windows-1252?Q?JIF7vZQJxKTa1XxhjG7iFwhQCaBSvtEey6KLTLfCTGNzzWO/1wPKa4hZ?=
+ =?Windows-1252?Q?VvaF9n4/pP3ycDlK/pDJelg6KT3nDeCxI49E+HoLlACLCkKqVRfJxGMV?=
+ =?Windows-1252?Q?T/o6FNhmurpb4XLM+j4tNmvQR6Qr8Pai7WxnJu5E7FZAyQSJ396Y33Xg?=
+ =?Windows-1252?Q?TbeMykTtl9cnMzHiqn+xg6e51wDmEpT+CWjxHihL84cD7p2XB5/hQdaS?=
+ =?Windows-1252?Q?difn9wKWDOD9OSiLRxT10KiDEHBjIGhQg36v6FbrbdbJrLC3GVfxLkvx?=
+ =?Windows-1252?Q?gpfbLjD4c4WFaVcomDHTg9Wskq2ejmB+13F7CP2XEZNixFF7D1+qXWDK?=
+ =?Windows-1252?Q?0ya4rfuL7Au1SlcSKl+4ZwhoWoo+46NIrKv/ebkB1mj9wWiwT5ZMmbRm?=
+ =?Windows-1252?Q?aVnAZWaxmeLgoc7vIWaOIBbxRvICxEqYefr920ZaxIAFKo4TwDkfnWbi?=
+ =?Windows-1252?Q?XqcdrpT7Qr66b8AsPnkSkdFoHqfYSg5HUG+ILW0IUFyNUCZcDaKgaVTT?=
+ =?Windows-1252?Q?N55YV97kR7g83mKiOt0dvZPIRQQZJuAuvz/M2Kcyg/brfLbnQXEoP9v6?=
+ =?Windows-1252?Q?obABPpQUudWAjVCEUVW5wcEuN4gTrg/iB0V/SgqC9KNyy0DZOtFhieOf?=
+ =?Windows-1252?Q?rebPCz7eA9T8cDfxzohIQSKNAtxMf1sx2FsAa5BO+FHyn4uWUnBITm+L?=
+ =?Windows-1252?Q?1MhtVr8W70SHOUVSl7Mz3+YnguaGd5h/aNG1jeWQjQkdg0HXCBXW7jFD?=
+ =?Windows-1252?Q?QPbA+nWPRgVBAGlbP9zkLCsowursTNMSXq5CCC3qbJlEzTpGvd9atNfS?=
+ =?Windows-1252?Q?m0TSGlUzSfk4JBmkuNLMEva1V5sGoods9BvwRMXE0KoASu9q3fcE4CWz?=
+ =?Windows-1252?Q?Z0Q2CB0W3YnKzjnlmh/Tie7gBYKSvJMV0AqccWW8FNgl2jh8bRowaz7T?=
+ =?Windows-1252?Q?hIpDGGcm4RmwAEX9SG6zGqMOce9pi+WXAiO5AbqG+r7sN+qSRHos6Ao5?=
+ =?Windows-1252?Q?rxneBHjacsoYKQD7aH/bEcJhXCc4bOBnoo+WY2TEig7R5+XKbmv6IHQH?=
+ =?Windows-1252?Q?F4xkbrM/AgQF7L8BZK82CM2M1NFLteoEsntCWX0PWxlm/oQIjvFUZmR7?=
+ =?Windows-1252?Q?bj0SqOHCfidNHrvqb8Wlw0uIoBe10Cl3H3LesAYpEdZqF1xNvBaesYyz?=
+ =?Windows-1252?Q?/CEY7W3NItV5IBfgRvDxMkt4JxoYUADwEvhKCBwr0f5KJyIQ8+x90dUB?=
+ =?Windows-1252?Q?dsyp2mZ8JlIWlrz/3+8BYWVqikWZWQ4t1OHdVk7ODFCh4cRrnv4WNOqu?=
+ =?Windows-1252?Q?1oCwb1mAeHZXU24YpnYqdDZ4GmDApDCpLXhXhnfmnauA4D2/rdDdywIv?=
+ =?Windows-1252?Q?Zd9eHMfMqD7/lQ51lm7ADbhpDjSRZZfLb8ts3uK5OZSBij/cdmW1+1Vr?=
+ =?Windows-1252?Q?97a7zrhcrFFKkaHMX+mRdOq0iG2WD0V3CPdAz199J+5qdnWbjAI=3D?=
+MIME-Version: 1.0
+
+--_000_SA1PR17MB4818405148358BE798AC0AD39C7D2SA1PR17MB4818namp_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+Hey Chris,
+
+Jeff recently let me know that we are running out of funds on our current d=
+evelopment project and I'd like to refill it with some funding to get us th=
+rough the current effort and the IRT/PAR sensor integration.  I can get abo=
+ut $15,000 approved quickly (effective date of Nov 1) but would need a quot=
+e so I can add cost to the current project.
+
+Would you be able to provide me a quote for finishing the current auto-spli=
+t work and at least a partial development of the PAR/IRT sensors on the cur=
+rent smartstick module? I know getting an exact estimate without knowing th=
+e sensors that will be integrated is tough but hopefully the 15k would help=
+ get us started and we can add to it once there is clarity in that space.
+
+FYI. I know discussions are still happening around the next generation FPGA=
+ data collection platform but no news on that front yet.
+
+Thank you,
+
+Julien
+
+--_000_SA1PR17MB4818405148358BE798AC0AD39C7D2SA1PR17MB4818namp_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40"><head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:11.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-ligatures:standardcontextual;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:"Aptos",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:11.0pt;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-US" link=3D"#467886" vlink=3D"#96607D" style=3D"word-wrap:=
+break-word">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal">Hey Chris,<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Jeff recently let me know that we are running out of=
+ funds on our current development project and I&#8217;d like to refill it w=
+ith some funding to get us through the current effort and the IRT/PAR senso=
+r integration.&nbsp; I can get about $15,000
+ approved quickly (effective date of Nov 1) but would need a quote so I can=
+ add cost to the current project.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Would you be able to provide me a quote for finishin=
+g the current auto-split work and at least a partial development of the PAR=
+/IRT sensors on the current smartstick module? I know getting an exact esti=
+mate without knowing the sensors that
+ will be integrated is tough but hopefully the 15k would help get us starte=
+d and we can add to it once there is clarity in that space.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">FYI. I know discussions are still happening around t=
+he next generation FPGA data collection platform but no news on that front =
+yet.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Thank you,<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">Julien<o:p></o:p></p>
+</div>
+</body>
+</html>
+
+--_000_SA1PR17MB4818405148358BE798AC0AD39C7D2SA1PR17MB4818namp_--

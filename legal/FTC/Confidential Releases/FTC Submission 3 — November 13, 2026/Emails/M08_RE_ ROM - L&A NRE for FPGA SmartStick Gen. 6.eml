@@ -1,0 +1,1514 @@
+Received: from SN7PR12MB7024.namprd12.prod.outlook.com (2603:10b6:806:26e::6)
+ by SA1PR12MB8918.namprd12.prod.outlook.com with HTTPS; Fri, 27 Sep 2024
+ 14:31:46 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=fail;
+ b=WOaETQfV63Ba1Cq28DqSUQPmEG+SY3b+d5ltqRe0dyv3a5/xgHF8Dw7FFeUpB6GOV2cjyB/HEGXSMWhVG1YZb4/e16oQsXZbN+bDT9YlzTnYRo2GUjeNp6s89cbZ/i/FdM1EplfQWL1Z9+opi+Po+cD/187YxMo+ZbrT53wb0Zflq/wopVlm6lXj9MY8p2g9vvR0wpyU5djAGsKe+RO22OOiKxosw3rtxOQa6SDieJ8wgTcZBSLGuUIyuOeHOnn6demusFItq+5mTwWxewXcPU3ALsYlK4VP3EBSkomRND9c7et4xZOdsEppRF7elILkgblDPC/TCuYOcCHiXK3GEw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=psZRsiQw46GXI0NGMCyq/0CfpoprXS4b9JRNJJ+/6dc=;
+ b=Pie/24pY/R3VfSM9/zsfmU0SUlxEge5baS8+8NMfKp07QFTL3aYh2dKnSJbl+kJFI+JFMCEn3HqMU/Cwol4/PTuLxwJP1xvyRv+EmiaxgRHTLpnWKEjLAq3qRkjKKRWgnDfa2ZPypLxKo9NOF7+3gG+mkGDRtA7ZUsw+STb9XGSUPytZwIYbNcduYhm9ljfqIOeMR2tGGyWMhwgS/d6YgW6dHYi3n/MbgnQyyrYnZ7GZbtRiyw8DpSPBb3QUJsWrOUkr9VmFy1bVkcKAd+rUcEcKIbYRGXLetuF1Y16+fYn8HNZJmA8o1eC9ht0AxPFoth/rUYXzJDUmVC6weCKj5Q==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=softfail (sender ip
+ is 148.163.129.49) smtp.rcpttodomain=laudando.com smtp.mailfrom=corteva.com;
+ dmarc=fail (p=reject sp=reject pct=100) action=oreject
+ header.from=corteva.com; dkim=fail (body hash did not verify)
+ header.d=corteva.com; dkim=fail (body hash did not verify)
+ header.d=corteva.com; arc=fail (47)
+Received: from SJ0PR03CA0094.namprd03.prod.outlook.com (2603:10b6:a03:333::9)
+ by SN7PR12MB7024.namprd12.prod.outlook.com (2603:10b6:806:26e::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8005.23; Fri, 27 Sep
+ 2024 14:31:42 +0000
+Received: from SJ5PEPF000001CB.namprd05.prod.outlook.com
+ (2603:10b6:a03:333:cafe::48) by SJ0PR03CA0094.outlook.office365.com
+ (2603:10b6:a03:333::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.7962.30 via Frontend
+ Transport; Fri, 27 Sep 2024 14:31:41 +0000
+Authentication-Results: spf=softfail (sender IP is 148.163.129.49)
+ smtp.mailfrom=corteva.com; dkim=fail (body hash did not verify)
+ header.d=corteva.com;dmarc=fail action=oreject
+ header.from=corteva.com;compauth=none reason=451
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ corteva.com discourages use of 148.163.129.49 as permitted sender)
+Received: from dispatch1-us1.ppe-hosted.com (148.163.129.49) by
+ SJ5PEPF000001CB.mail.protection.outlook.com (10.167.242.40) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.20.8005.15
+ via Frontend Transport; Fri, 27 Sep 2024 14:31:41 +0000
+Authentication-Results-Original: ppe-hosted.com; spf=pass
+ smtp.mailfrom=corteva.com; dkim=pass header.d=corteva.com header.s=pps1;
+ dkim=fail header.d=corteva.com header.s=selector1; dmarc=pass
+ header.from=corteva.com header.policy=none; 
+X-Virus-Scanned: Proofpoint Essentials engine
+Received: from mx0b-0024af01.pphosted.com (mx0b-0024af01.pphosted.com [148.163.153.139])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id F2C6DA80124;
+	Fri, 27 Sep 2024 14:31:36 +0000 (UTC)
+Received: from pps.filterd (m0101479.ppops.net [127.0.0.1])
+	by mx0a-0024af01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 48R6cMVh015639;
+	Fri, 27 Sep 2024 10:31:36 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=corteva.com; h=
+	from:to:cc:subject:date:message-id:references:in-reply-to
+	:content-type:mime-version; s=pps1; bh=rltyadKBxQINewvBBC+aD7u7K
+	YySDoojYE8BwkANGF4=; b=D98O8INdxuM6obBLVZHFYwLb1J7YaqyzE58XQI8vP
+	QypxiHnms0iQPYcBtodOQVokEKjfrV+QFwToLPRv9kcjaA2jbUj2lxBzFK6LV+gJ
+	Yu2onODIyEgUjEhyzLdtl1YpQV6+WlVw4fgxsgZr9YX/5qABacocj5fdjkCNwTdL
+	p6gCxbLe3DkkAR/5ZXF7hdw23TR/dNC/i3sotefsY+TYrRO5v2OajM1Bhh1zM9Si
+	Cj2signTsNqpUcv+vt8kF8oafxE9RsFElTdJCwwcMLFqKT5o6FhqeUEUSR+jmN1p
+	laDUETrBfp3Wl/xLLLXiXEx/aeJAvD1pkmfAr+ymkhTRg==
+Received: from nam12-bn8-obe.outbound.protection.outlook.com (mail-bn8nam12lp2171.outbound.protection.outlook.com [104.47.55.171])
+	by mx0a-0024af01.pphosted.com (PPS) with ESMTPS id 41wqm51p3p-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 27 Sep 2024 10:31:35 -0400 (EDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OOEdvZefeQpFz9KGwG64gWKuOEcUM+vxBmxYa2AXG1dhCxJaK6Ugh22IoVTaYTtwZf2nnXvuksjXsK4nnTccMbHW5jBQu7a6M3S/b/kt0LSgAFfspZq3uNVA4Qf18ChWSadRuxDEeBqOJSyKG09/QvdIdO3T2Noj/CFotDpZR/zmdy9442F0dEcgN55WUqT7yBIvdKRWzbVxcJCirkxARCXOUdvmD9KfNsmSxcSSLi6MW1NHsxH3hEMCcNCbfKBcqZy3NgTWv6D/AZUydktywWti193ZA8NUf9BaLD3HhlxklXI7BYMsmD1WSgp7xwoa4TeD1Bh1/2dXmHB7OTPUhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IskG9MffsP+5kyJ4BsMWZSpP1ehfMvrwhzMIRB0FRtQ=;
+ b=oXrf9nDtfwGM65mhXJmxZK7kKUzIEZETZfkLwF8v9BqD4JOMBDg267GzbvRm4uDW2dTRZJMMrCQRlkUyC0OCYeGqLjAIX3uGVy2XQuQWLXtQeJHTrPlxvpMVaOPAq7kNNeUKjhcz5L6tDs8lEMHHqSNjfnFws7qKBj3hg27cQnx31tFtBR3iEMWVKRhFLaQll1sEhxPUu+92M8rhyBe8UNGnICwfT4EiRcQMNR2YumdxyE2BSjiHPgYv1lz8pjpv6BsLOA5cj0WZiGP2BqHTc9QiSaqpgMrnNcjf7P8V1ZsONFphqPgW7sUpVHUHjQRIKYxkquG1wd6qk2+381hEJQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=corteva.com; dmarc=pass action=none header.from=corteva.com;
+ dkim=pass header.d=corteva.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=corteva.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IskG9MffsP+5kyJ4BsMWZSpP1ehfMvrwhzMIRB0FRtQ=;
+ b=Ltavk/aRj0vzfYHnNdzJEQAZoJj0vlXsBsCHSVrsiq4YcHwu2NfHsxvaOJTPAVKhFF7i8yE2O/7cbhQB5DUolikZD9JhUs3o+F4nGjOpDxmrOEPMJ6p9VTkMsfypdntixAEH15Kwanf0HIJlFWJ1K6Uec7X7y/yf9/ShM5AqmsTFdeCcwtWTZrDtcS8bq25T6zdzNjV4juutFw0z2cMmDzUSa0o9J2XiFP8jLy0Sov4s6J9Gpd6Mi7Dko19qdMztWuzHYX8l3BOsZElMJfkIOyssp6vLkr2yOLhDbH3FJ/S+yKa1rKys1hk5NZJhkA7isPrtUHQ8JJWIUjBRuDIJUg==
+Received: from SA1PR17MB4818.namprd17.prod.outlook.com (2603:10b6:806:19d::15)
+ by CH3PR17MB6642.namprd17.prod.outlook.com (2603:10b6:610:12c::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8005.21; Fri, 27 Sep
+ 2024 14:31:27 +0000
+Received: from SA1PR17MB4818.namprd17.prod.outlook.com
+ ([fe80::4de2:20d0:d623:3618]) by SA1PR17MB4818.namprd17.prod.outlook.com
+ ([fe80::4de2:20d0:d623:3618%6]) with mapi id 15.20.8005.020; Fri, 27 Sep 2024
+ 14:31:27 +0000
+From: "Linares, Julien" <julien.linares@corteva.com>
+To: Chris Laudando <chris@laudando.com>,
+        "Wille, Jeff"
+	<jeff.wille@corteva.com>
+CC: "matt@obtechnic.com" <matt@obtechnic.com>, Tim Doctor <tim@laudando.com>,
+        Kyle Wells <kyle@laudando.com>, Jagennath Hari <hari@laudando.com>,
+        Steve
+ Babin <steve@laudando.com>, Ilya Fastovets <ilya@laudando.com>,
+        Carl Schroedl
+	<carl@laudando.com>
+Subject: RE: ROM - L&A NRE for FPGA SmartStick Gen. 6
+Thread-Topic: ROM - L&A NRE for FPGA SmartStick Gen. 6
+Thread-Index: AQHbD1tG+UW8S+xBe06MNgrmrwi/8LJopgrggAAOAn6AAayyKIABUhew
+Date: Fri, 27 Sep 2024 14:31:27 +0000
+Message-ID: <SA1PR17MB481857535346A4CDEF9C3DD39C6B2@SA1PR17MB4818.namprd17.prod.outlook.com>
+References: <MW6PR12MB8913D86EB6D80A6D3BF83C01CE692@MW6PR12MB8913.namprd12.prod.outlook.com>
+ <IA1PR17MB633336046053B3DF9CE0334797692@IA1PR17MB6333.namprd17.prod.outlook.com>
+ <MW6PR12MB8913A9AD856221DB3509A24CCE692@MW6PR12MB8913.namprd12.prod.outlook.com>
+ <CYYPR12MB89211023B57316A259C2514DCE6A2@CYYPR12MB8921.namprd12.prod.outlook.com>
+In-Reply-To: <CYYPR12MB89211023B57316A259C2514DCE6A2@CYYPR12MB8921.namprd12.prod.outlook.com>
+Accept-Language: en-US
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-traffictypediagnostic: SA1PR17MB4818:EE_|CH3PR17MB6642:EE_|SJ5PEPF000001CB:EE_|SN7PR12MB7024:EE_|SA1PR12MB8918:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3ba1a51f-cef6-4bf9-5b6e-08dcdf011abb
+x-ld-processed: 3e20ecb2-9cb0-4df1-ad7b-914e31dcdda4,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|366016|376014|1800799024|38070700018;
+X-Microsoft-Antispam-Message-Info-Original: =?us-ascii?Q?azK6anmruM9KenXXsJwG7YezWH1HUYFI/8rAHBFmKp+jlU6w/5kNqLbv5CIU?=
+ =?us-ascii?Q?Cbaxnjet8ruhqd/InV9OIIJ6cunkQ7D+8y31q1GXbJekHNdl4eWrAh12sUKE?=
+ =?us-ascii?Q?ZLlqHW/yUUsSkvYkPv5/AgC+w3NcvQZZhF8y31aZlIEt7IZy7szCFEvF3uZW?=
+ =?us-ascii?Q?R+nOCLIsAbeXYGR3J3ut2JyEGvnhajyDuLKvxLcaGsRCckRYbWIsHx841ZVn?=
+ =?us-ascii?Q?oQi2uS+9QrOEGvMhr/s2jBZQiSG4XBrbAOKl4silnSJEmZmxD49dvBqgeMbh?=
+ =?us-ascii?Q?5XPfHtedGNn1lh0EBHbfcsn2XE+4Njj82CdXFLEl/9gWNgqorCQonyHQ7il9?=
+ =?us-ascii?Q?YxSFGzk6W9uMCYfbJlmL9zeOW11YYXlGg74Mdf3kmNm89pq8MEwLmY3MFHyn?=
+ =?us-ascii?Q?K/7UVKDXiA2VsVJHDvUi9nnFAfZOsa88pC+DtAJiFdkbAJVR7FodxaYzdbjt?=
+ =?us-ascii?Q?HYVQH6iWhNqSUEdLKGjyPCQAVyNQoYth59dBMc2Ii87H46FyPBA6A42njub/?=
+ =?us-ascii?Q?LDhpyWHR1VsbNafAuMXJzkY59o5v6bMdHcq/ZQOZYpRslmbodvPohZo8/p8J?=
+ =?us-ascii?Q?d03HJNcN2y2oFAMes6trGhm617xpHniHcmIveQg9JApMbrg7Vig/CjEvXb2i?=
+ =?us-ascii?Q?4PsX13YPRzKFtuhm+3cvgXQNYvfYjOyiTRNBqOsdaeAyHlAnQpYv+F7AzaMi?=
+ =?us-ascii?Q?T+jso8mj7hE/zabrlJGXehKenum2AjgKplfPSBEEyVOounzA7tWPtjBf5jbx?=
+ =?us-ascii?Q?smmwIU1cSpZRr/Ue1VA6qxBBgcvlqzn2Qze7nmm18wutJFjQJS/3fNRYa8Jc?=
+ =?us-ascii?Q?TJRooPlcR+t5Tf4NdJ6QvxBMIAW9NWBQE71+KgMfRx/s8gj5DLXZK+KReFn4?=
+ =?us-ascii?Q?DVNjf5hfCYc0szYSNxcu2whYm0M6nSr/TtELv+cSRbumYiR7Cr+ZV4O90AjT?=
+ =?us-ascii?Q?FOoDGywM2G/SlXKWlx0RGvxzxySKjUj3gUMxdyCNY3R792wG51lwwbLabD4b?=
+ =?us-ascii?Q?80X37/UjoZ8reZQtvzxeJHQaXj7p+rhQ3v8OVnDstwruTT6qGhYuH2mdr4yu?=
+ =?us-ascii?Q?VZN5shmf42kapBDSEhqQFcs826ry6mefF/fMzhiG77XzwpV2XEg9qg8Ks9C8?=
+ =?us-ascii?Q?hv6KPe6HGVdGSNa0YL1zc/bJEyDfsE9/NhxI1p+HSu5XDmIDjb2EkFVLZMOa?=
+ =?us-ascii?Q?A37Wzn+GylRTOvxmjNdiEr51E7+Y8w4H0+Xqfjo0g9XOGpUP+JDBBS9B6vHD?=
+ =?us-ascii?Q?4jkF0DmvbD+6G5ZYBpr61iBwlX9gf5P9y/QPPxfvHvPv9PRnUIQYfT5No7CR?=
+ =?us-ascii?Q?m2IwgGzHBwz+pSwlx36z9QFf4j8xM6hRkSG0ZObl86Z8uA=3D=3D?=
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR17MB4818.namprd17.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(38070700018);DIR:OUT;SFP:1101;
+Content-Type: multipart/related;
+	boundary="_004_SA1PR17MB481857535346A4CDEF9C3DD39C6B2SA1PR17MB4818namp_";
+	type="multipart/alternative"
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR17MB6642
+X-Proofpoint-ORIG-GUID: jcH23Rl7d7Fg2bWY7knMFL97bLDA69zx
+X-Proofpoint-GUID: jcH23Rl7d7Fg2bWY7knMFL97bLDA69zx
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1051,Hydra:6.0.680,FMLib:17.12.60.29
+ definitions=2024-09-27_06,2024-09-27_01,2024-09-02_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 impostorscore=0 phishscore=0 mlxscore=0
+ suspectscore=0 adultscore=0 mlxlogscore=999 clxscore=1011 spamscore=0
+ lowpriorityscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.19.0-2408220000
+ definitions=main-2409270105
+X-MDID: 1727447497-vICsaucTmZLu
+X-MDID-I: us4;ut7;1727447497;vICsaucTmZLu;<prvs=90007b8dc0=julien.linares@corteva.com>;1117844d0681e79e7c366e58490b50f5
+Return-Path: prvs=90007b8dc0=julien.linares@corteva.com
+X-MS-Exchange-Organization-ExpirationStartTime: 27 Sep 2024 14:31:41.6215
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: 3ba1a51f-cef6-4bf9-5b6e-08dcdf011abb
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: b756035b-e2a6-4903-9243-45f492d26789:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: SJ5PEPF000001CB.namprd05.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Exchange-Organization-AuthSource: SJ5PEPF000001CB.namprd05.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id-Prvs: 4a6bf049-2842-400d-1fdb-08dcdf011262
+X-MS-Exchange-Organization-SCL: 1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|35042699022;
+X-Forefront-Antispam-Report: CIP:148.163.129.49;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:dispatch1-us1.ppe-hosted.com;PTR:dispatch1-us1.ppe-hosted.com;CAT:NONE;SFS:(13230040)(35042699022);DIR:INB;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Sep 2024 14:31:41.3246
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3ba1a51f-cef6-4bf9-5b6e-08dcdf011abb
+X-MS-Exchange-CrossTenant-Id: b756035b-e2a6-4903-9243-45f492d26789
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001CB.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7024
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:05.5494404
+X-MS-Exchange-Processed-By-BccFoldering: 15.20.7982.029
+X-Message-Flag: Flag for follow up
+X-Microsoft-Antispam-Mailbox-Delivery:
+	rwl:1;ucf:0;jmr:0;auth:0;dest:I;ENG:(910001)(944506478)(944626604)(920097)(815096)(255002)(410001)(930097)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?aUxOb05SeHdmK1pNNjhoWXpFNHp2ck9YVjdTcGkzQ0c5K1FlSm5Ba21MWHU1?=
+ =?utf-8?B?bGJHWWZpQW1ENXdhQXNvdy9OY1ZlNjFOZ3EwenlnUXFYRGVQMThMUzJrYThK?=
+ =?utf-8?B?K1JqVFVDa0lacXZtODJXVG5rSjR2amxKWkpMeXlpdDVuUVF0ZFZMZHRWZjlP?=
+ =?utf-8?B?Z2QxamZMak03ZldqV1dIYWEwZmNMblMvSnhhZ0pDSjVwdkFsd2NjbkExS2lJ?=
+ =?utf-8?B?aG5BR2xVVC9TOFA3eS9SbE9zM0hBRG02ZlAxVkFvOVJaY0VFNHFGVzRhR3Zp?=
+ =?utf-8?B?UzI4R3R6TTRuRHBDUXBsbk5tREwyaEpOTUd3MlZjZFdXWUNFYW0vY29tR2pk?=
+ =?utf-8?B?SGx2TGJmQnJMRFVZaCtKYlJGVFdpOXBkK0VBM3IzYjVpVWE1ZU1oaVVYaEx0?=
+ =?utf-8?B?aUNRY1dodFNESktYTDJhRVc4Y253NlBJUFBBek5DeFRwNnRBMllNUnpNZTBD?=
+ =?utf-8?B?SWxYK3BwYVNudGUxRWlNS3NiMXppQUlTc2JHQmZjVFhQZ3Byb3RueDJYcVF4?=
+ =?utf-8?B?K2JqTUpjb0RHdHBtT3NnS256MndFZlN5QUR1aTBvVWFJYzJpNDJ6NHR1cVpX?=
+ =?utf-8?B?ZGpOblFOY2NRejFUZ29GR1kzZGFqdGxRMFo0czRFa3lxYkJ5WXI0Rjd6Ynd2?=
+ =?utf-8?B?MldKdXV1VWFKa2hORjlXSGdnaUd1Sy93SDdRcmM2Z2dEYWxpd1ZZQ1lYcFQ0?=
+ =?utf-8?B?SFBhWVl0dko3SGtXK0Rhc3h2R3M0Z2did3Ava0RUZlIzdHdCV2Z6QUVSWTFF?=
+ =?utf-8?B?Z2Nta1VBNkxqdnhFa3NnSEhQcXJZQ3dYK3IzZVFEMnp2QXpyT3pWa1lDSHps?=
+ =?utf-8?B?YUJ5SEVTRDdqd0RJOWxGbFB4d3l3NFlYSVFYM0MxUEhlaTlMcFB2cHBaWktk?=
+ =?utf-8?B?NUxxamZBdlNVMUh1ZE5VZmVSOFVQaU45QTE4alN0d1Z2QjBrMGlUa2RCKytK?=
+ =?utf-8?B?M2FMcDU0ZGp3UWs1RHZtMDdrVXhiWGVCTEVMU2VkUmdVdjBORHgvZkR5NG5r?=
+ =?utf-8?B?R1d3d3VRbW9tZThtUkhOc2t6WXd2WVdDamVZTXc3VVZNMkhXSDhiWVY1OEw1?=
+ =?utf-8?B?Q2dxS082UjRuVTdiNmU5b0xvc3VkblJuYUlWcU4rdU9IaDE5Rnlqb29PWkho?=
+ =?utf-8?B?SlhOejhpL1VXNXZkK29ubTBIenVvT2Ewd3lNQnZzK0piL0NVcndxQ3BsTUJD?=
+ =?utf-8?B?UEh1NFpGRkhuenlzUHFyUW9xYWwxN3VMN1AzYlRONlBtdC9pNStnOG0yaU94?=
+ =?utf-8?B?dTJaRVhWVkpwUHZqSW1lZHBFQWdCUFFqTCttMVV3VDhRMmMwd0sxV2FvVS81?=
+ =?utf-8?B?cDJ4MElxcmxiNWtQMSs3cThQZGQ2UWdXV1JwYzMyOXhpck1qd001dThmM0l6?=
+ =?utf-8?B?ZUtVR0dKeElkOWYvK3FEQTNlK2gyWjBINHlUN1pEdkEvbVVKaEZ2UDFXZU5V?=
+ =?utf-8?B?OXFpeEc3enR0MWk3dzY5VnE0eHh6Z25TNERSb1N4VWkyMStsOW5UQmxhV0xw?=
+ =?utf-8?B?dkZDK2Q5Nlg3dmhMa3VNYXpiQmoyN2RaektYV0l2Z2o0N0ROMHp6MnlpSmpJ?=
+ =?utf-8?B?NVczbjA5MkExOHdpbmFBTW9HSm1CVVdLejNrZWdBM2t2dmpVSkJqMkp4a0RU?=
+ =?utf-8?B?WHhnN1dVcDV3YkcxWXJnd1R3K1l5Y0gxamZFakZhc3BWRjQ5UHhjRjRkNFNS?=
+ =?utf-8?B?eVR1ZzB5V3l3Yk91Y3VhdWl2d1NrMWVVbytrUGlhWURuMXNnT290TkRucG9n?=
+ =?utf-8?B?R25CVCtXMEZtdUNDcTd6L2dyWEFFbW9IbFFYSXdKRXAzUVgzUUVJZkxOMzFW?=
+ =?utf-8?B?c0o0N1ZNUmhmY0xQSXpRMHJPRDV3VHBMMjJMN29zUDg3ZDJjR3VWQ25Nem9z?=
+ =?utf-8?B?ZDZaYXp2QjlSZmwxK1VUQzkyL1BnTFRyQ3ZwTG1odWJFY0o3cC9qS3lWWk1x?=
+ =?utf-8?B?TERUbTFvN05LendmZXdxR3B5NUVTYit1d0VsSVpJQjFEaFRGNlVVRXpITUFK?=
+ =?utf-8?B?MjBZUE9hTWtNTUpNaDlTc0FGbFpNd0tkQkdUc1NKMzRZWG43UVU5KzRkNmxC?=
+ =?utf-8?B?Vm50bVFJU1ZRYldpZC9aNjBnZ3psTTcvMFhCWDIzS2xnNXVMWmRSaTg1ZXdR?=
+ =?utf-8?B?aXczMjhLUUNDb1MwQzVkWnNRUE8xL0p4bnJYeCtaeHlNOUdoRFhUUmhrVi9y?=
+ =?utf-8?B?UWpQK3pWL0FadEFMeVJQb3IraE5ocE5WSWIwVnFzdFpjOTV5S2NucEdramZV?=
+ =?utf-8?B?UnZucllHUmcxdWpuMGM2YXBOaTFqaEtQdFJhbEVPMis2MjFldzNwYlozZzBG?=
+ =?utf-8?B?b0xpMk5VRStFakFRMEhkMzZxOFp0RVQxNzdRMzFmVmsrZ0lrTUpPQS9RZHJp?=
+ =?utf-8?B?Y3IyQUZwZ29YaFdxVkZzbG5DSkJFNVRKMy9rY1ZGVkNPOEFyRGJUVVpOdFc1?=
+ =?utf-8?B?UUFoaGJHVFN4NVZ1WkF2L2FhcmlJRk5VM1ZQSWF6ZUJzS3htUDRtR2s4MU1J?=
+ =?utf-8?B?YXh4RFJsRk5KQWI3N21JVkJmR25FSkRhKzFYY05vdlNKNlBsWFpxa1FPZjBP?=
+ =?utf-8?B?azFOb1BrdDdUNFNSZERMN0gzbDZndW9RVktnVGF4UHluWWlHK1hTNDdZUklz?=
+ =?utf-8?B?VkdFNlkzUT09?=
+MIME-Version: 1.0
+
+--_004_SA1PR17MB481857535346A4CDEF9C3DD39C6B2SA1PR17MB4818namp_
+Content-Type: multipart/alternative;
+	boundary="_000_SA1PR17MB481857535346A4CDEF9C3DD39C6B2SA1PR17MB4818namp_"
+
+--_000_SA1PR17MB481857535346A4CDEF9C3DD39C6B2SA1PR17MB4818namp_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+Content-length: 17552
+
+SGkgQ2hyaXMgYW5kIHRlYW0sCgpJIHdhbnQgdG8gc2F5IHRoYW5rIHlvdSBm
+b3Igd29ya2luZyB3aXRoIHVzIHRvIGdldCB0byBhIHNvbHV0aW9uIHRoYXQg
+Y291bGQgbWVldCBuZWVkcyBvbiBib3RoIHNpZGVzLgoKVXBkYXRlIGZyb20g
+bXkgZW5kOgpJIGJlbGlldmUgd2UgYXJlIHRvIGEgcG9pbnQgd2l0aCBwcm9w
+b3NhbCAjNCBiZWxvdyB3aGVyZSBpdCBpcyBhbGlnbmVkIHdpdGggc29tZSBv
+ZiBvdXIgUk9JIHRhcmdldHMgYW5kIHdoYXQgd2XigJlkIGxpa2UgdG8gZ2V0
+IGRvbmUuICBTZWVpbmcgdGhpcyBhcyBhIHBvdGVudGlhbCA3KyB5ZWFyIHNv
+bHV0aW9uIGlzIHZlcnkgYXBwZWFsaW5nLiAgSeKAmXZlIHBhc3NlZCB0aGUg
+cHJvcG9zYWwgdG8gdGhlIG5leHQgYXBwcm92YWwgbGV2ZWwgaGVyZSB3aGVy
+ZSB0aGV5IHByaW9yaXRpemUgbGFyZ2VyIGNvc3QgcHJvamVjdHMgYW5kIHVs
+dGltYXRlbHkgZGVjaWRlIHdoZXJlIHRoZXkgd2FudCB0byBhbGxvY2F0ZSAk
+LiAgSeKAmWxsIGJlIHdvcmtpbmcgb24gbXkgZW5kIHRvIGVuc3VyZSB0aGV5
+IHVuZGVyc3RhbmQgdGhlIHBvdGVudGlhbCBvZiB0aGUgc29sdXRpb24gYW5k
+IHRoZSArLy0gb2YgdGhlIGRpZmZlcmVudCBwcm9wb3NhbCBiZWxvdy4gIEkg
+cmVhbGx5IGFwcHJlY2lhdGUgeW91ciB3cml0ZSB1cCBiZWxvdyBDaHJpcyBh
+cyBJIGNhbiBkaXJlY3RseSBwYXNzIHRoaXMgaW5mb3JtYXRpb24gYWxvbmcu
+CgpXZSBhcmUgbm93IGluIHRoZSB3YWl0aW5nIGdhbWUgYnV0IEkgd2lsbCBj
+b250aW51ZSB0byBmb2xsb3cgdXAgd2l0aCB0aGF0IHRlYW0gdG8gc2VlIHdo
+ZXJlIHRoZXkgYXJlIHdpdGggY29uc2lkZXJpbmcgYW5kIGFwcHJvdmluZyB0
+aGUgcHJvcG9zYWwgc2V0IGZvcnRoLgoKQWdhaW4gdGhhbmsgeW91IHZlcnkg
+bXVjaCBmb3IgYWxsIHRoZSBjb252ZXJzYXRpb24gYW5kIGJlaW5nIHdpbGxp
+bmcgdG8gd29yayB0b2dldGhlciBvbiBtdWx0aXBsZSBvcHRpb25zLgoKSSB3
+aWxsIGtlZXAgeW91IGFsbCB1cGRhdGVkIGFzIEkgaGVhciBtb3JlIG9uIG15
+IGVuZC4KCkp1bGllbgoKRnJvbTogQ2hyaXMgTGF1ZGFuZG8gPGNocmlzQGxh
+dWRhbmRvLmNvbT4KU2VudDogVGh1cnNkYXksIFNlcHRlbWJlciAyNiwgMjAy
+NCAzOjA0IFBNClRvOiBXaWxsZSwgSmVmZiA8amVmZi53aWxsZUBjb3J0ZXZh
+LmNvbT4KQ2M6IG1hdHRAb2J0ZWNobmljLmNvbTsgVGltIERvY3RvciA8dGlt
+QGxhdWRhbmRvLmNvbT47IEt5bGUgV2VsbHMgPGt5bGVAbGF1ZGFuZG8uY29t
+PjsgSmFnZW5uYXRoIEhhcmkgPGhhcmlAbGF1ZGFuZG8uY29tPjsgU3RldmUg
+QmFiaW4gPHN0ZXZlQGxhdWRhbmRvLmNvbT47IElseWEgRmFzdG92ZXRzIDxp
+bHlhQGxhdWRhbmRvLmNvbT47IENhcmwgU2Nocm9lZGwgPGNhcmxAbGF1ZGFu
+ZG8uY29tPjsgTGluYXJlcywgSnVsaWVuIDxodHRwczovL3VybGRlZmVuc2Uu
+cHJvb2Zwb2ludC5jb20vdjIvdXJsP3U9aHR0cC0zQV9fanVsaWVuLmxpbmFy
+ZXMtNDBjb3J0ZXZhLmNvbSZkPUR3SUZhUSZjPWV1R1pzdGNhVERsbHZpbUVO
+OGI3alhyd3FPZi12NUFfQ2RwZ25WZmlpTU0mcj01SlptYVdGVkFRbHl2OXc3
+SGJ4ZTRSQWNZdzBZRHZpa2VVZklVOTZEdmo0Jm09WnUwZjhEQ3g5VkJUdGRV
+dDdPY04yeS1iSWxUNHhGcjUxRDB4VWFFSldhMzM1eWRzQmtJcWZvTjZkSXVQ
+TGRNayZzPXFGY01DX0dqU1RJbHVWQXdwd2xGMlRjVGFuQVpxUGI2QTg1aTV2
+YzczYWMmZT0+ClN1YmplY3Q6IFtFWFRFUk5BTF0gUmU6IFJPTSAtIEwmQSBO
+UkUgZm9yIEZQR0EgU21hcnRTdGljayBHZW4uIDYKCgoKSGkgSmVmZiAtIFlv
+dSB3YW50ICJwcm9ncmFtbWFibGUgaGFyZHdhcmUiIGlmIHRoaXMgZGV2aWNl
+IGlzIGdvaW5nIHRvIGJlIGluIHNlcnZpY2UgZm9yIHRoZSBuZXh0IDcteWVh
+cnMgYXMgcGhlbm9taWNzIGJvb21zLgoKU3VtbWFyeToKCkpldHNvbiBPcmlu
+IE5YIChvciBvdGhlciBHUFUvQ1BVIFNvTSk6IEJlc3Qgc3VpdGVkIHRvIEFJ
+L01MIGNhcGFiaWxpdGllcyBhdCB0aGUgZWRnZSwgY2FuIGhhbmRsZSBtb2Rl
+cmF0ZSBzZW5zb3Igc2V0dXBzIChxdWFudGl0eS9yZXNvbHV0aW9uL2Zwcy9i
+YW5kd2lkdGgvbGF0ZW5jeSksIGZhc3QgZGV2ZWxvcG1lbnQgY3ljbGUuIEdv
+b2QgZ2VuZXJhbCBzb2x1dGlvbiwgYnV0IGlmIHlvdSBuZWVkIHBlcmZlY3Rs
+eSBkYXRhIGludGVncml0eSBvciB3YW50IHRvIHNjYWxlIHRvIGEgbGFyZ2Vy
+IG51bWJlciBvZiBzZW5zb3JzLCBGUEdBcyBhcmUgYSBiZXR0ZXIgY2hvaWNl
+LgoKRlBHQTogQnVsbGV0cHJvb2YgcmVhbC10aW1lIGRldGVybWluaXN0aWMg
+cGVyZm9ybWFuY2UsIHNlbnNvciBzY2FsYWJpbGl0eSwgYW5kIGd1YXJhbnRl
+ZWQgZGF0YSBpbnRlZ3JpdHksIGVzcGVjaWFsbHkgd2hlbiBkZWFsaW5nIHdp
+dGggbXVsdGlwbGUgaGlnaC1iYW5kd2lkdGggc2Vuc29ycy4gRG93biBzaWRl
+IGlzIHRoYXQgRlBHQSdzIHJlcXVpcmUgc3BlY2lhbCBleHBlcnRpc2UgYW5k
+IHRha2UgbW9yZSB0aW1lIHRvIGRldmVsb3AgKHdlZWtzL21vbnRocyB2cy4g
+ZGF5cy93ZWVrcykuLi53aGljaCB3ZSBoYXZlLgoKRmVhdHVyZQpGUEdBIFNv
+bHV0aW9uCkpldHNvbiBPcmluIE5YClJlYWwtVGltZSBEYXRhIENvbGxlY3Rp
+b24KRXhjZWxsZW50IGZvciBkZXRlcm1pbmlzdGljLCByZWFsLXRpbWUgY29s
+bGVjdGlvbiB3aXRoIG5vIGZyYW1lIHRlYXJpbmcgb3IgbG9zcwpHb29kLCBi
+dXQgT1MgYW5kIHNvZnR3YXJlIGxheWVycyBtYXkgaW50cm9kdWNlIHNsaWdo
+dCBkZWxheXMgYW5kIHZhcmlhYmlsaXR5CkN1c3RvbWl6YWJpbGl0eQpGdWxs
+eSBjdXN0b21pemFibGUgYXQgdGhlIGhhcmR3YXJlIGxldmVsIGZvciBzcGVj
+aWZpYyBzZW5zb3JzIGFuZCBwcm90b2NvbHMKRmxleGlibGUsIGJ1dCBsaW1p
+dGVkIHRvIHRoZSBTb0PigJlzIGJ1aWx0LWluIGludGVyZmFjZXMgYW5kIHNv
+ZnR3YXJlIHN0YWNrCkRhdGEgSW50ZWdyaXR5CkhhcmR3YXJlLWxldmVsIGRh
+dGEgaW50ZWdyaXR5IGd1YXJhbnRlZXMgbm8gdGhyb3R0bGluZwpTdHJvbmcs
+IGJ1dCBwb3RlbnRpYWwgYm90dGxlbmVja3MgZnJvbSBzb2Z0d2FyZSBhbmQg
+T1MgcHJvY2Vzc2VzClNlbnNvciBTY2FsYWJpbGl0eQpFYXNpbHkgc2NhbGVz
+IHRvIGhhbmRsZSBtYW55IHNlbnNvcnMgd2l0aCBwYXJhbGxlbGlzbQpIYW5k
+bGVzIG1vZGVyYXRlIHNlbnNvciBzZXR1cHMsIGxpbWl0ZWQgYnkgSS9PIGJh
+bmR3aWR0aCBhbmQgc3lzdGVtIHJlc291cmNlcwpBSS9NTCBDYXBhYmlsaXRp
+ZXMKQ2FuIGltcGxlbWVudCBjdXN0b20gQUkgbW9kZWxzIHdpdGggbG93IGxh
+dGVuY3kKU3VwZXJpb3IgQUkvTUwgcGVyZm9ybWFuY2Ugd2l0aCBOdmlkaWEg
+QW1wZXJlIEdQVSBhbmQgQ1VEQSBzdXBwb3J0ClBvd2VyIEVmZmljaWVuY3kK
+R2VuZXJhbGx5IGxvd2VyIHBvd2VyIHVzYWdlIGZvciByZWFsLXRpbWUgYXBw
+bGljYXRpb25zCk1vZGVyYXRlIHRvIGhpZ2ggcG93ZXIgY29uc3VtcHRpb24g
+ZGVwZW5kaW5nIG9uIGxvYWQKRWFzZSBvZiBEZXZlbG9wbWVudApDb21wbGV4
+IGhhcmR3YXJlIGRldmVsb3BtZW50LCBsb25nZXIgZGV2ZWxvcG1lbnQgY3lj
+bGVzCkVhc2llciBzb2Z0d2FyZS1iYXNlZCBkZXZlbG9wbWVudCwgcXVpY2sg
+aXRlcmF0aW9uIHdpdGggaGlnaC1sZXZlbCBmcmFtZXdvcmtzCgoKRWxhYm9y
+YXRpbmc6CgpHUFVzIGFyZSBvcHRpbWFsIGZvciBwYXJhbGxlbCBwcm9jZXNz
+aW5nLCB3aGljaCBpcyB3aHkgdGhleSdyZSBncmVhdCBmb3IgZGVlcCBsZWFy
+bmluZyBhbmQgcGVyZm9ybWluZyBNTCBpbmZlcmVuY2UuIEJ1dCB5b3UgYXJl
+bid0IHVzaW5nIGFueSBvZiB0aGUgY29yZXMgb24geW91ciBKZXRzb24gVFgy
+IFNvTXMgYmVjYXVzZSB0aGF0IGlzbid0IHRoZSBwdXJwb3NlIG9mIHRoZSBT
+bWFydFN0aWNrLiBUaGUgZHJpdmluZyBlbmdpbmVlcmluZyByZXF1aXJlbWVu
+dCBiZWhpbmQgc2VsZWN0aW5nIGFuIE52aWRpYSBKZXRzb24gU29NIG9mIGFu
+eSBraW5kLCBmcm9tIE5hbm8gdG8gT3JpbiBBR1gsIGlzIHRoYXQgeW91IGlu
+dGVuZCB0byBwZXJmb3JtIE1MIGluZmVyZW5jZSBhdCB0aGUgZWRnZS4gVGhl
+IFNtYXJ0U3RpY2sgaXMgY29sbGVjdGluZyBhIGxvdCBvZiBkYXRhIGF0IHRo
+ZSBlZGdlLCBidXQgdGhlIG9ubHkgZWRnZSBpbmZlcmVuY2UgdGhhdCB5b3Un
+dmUgZXZlciBwcm9hY3RpdmVseSBtZW50aW9uZWQgd2FzIHRoZSBpZGVhIG9m
+IGEgbW9kZWwgdG8gZGV0ZWN0IHdoZW4gYSBwZXJzb24gb3IgY29yZCB3YXMg
+b2NjbHVkaW5nIHRoZSBGT1YgYW5kIGludGVycnVwdGluZyB0aGUgZGF0YSBj
+b2xsZWN0aW9uLiBJdCBpcyB0cnVlIHRoYXQgdGhlIENQVSBjb3JlcyBvbiB0
+aGUgT3JpbiBOWCBhcmUgdmFzdGx5IHN1cGVyaW9yIHRvIHRob3NlIGZvdW5k
+IG9uIHlvdXIgcHJlc2VudCBUWDJzLCBzbyBJJ20gY29uZmlkZW50IEFnQ2Vw
+dGlvbiBDb3J0ZXggY2FuIHN1cHBvcnQgcHVyZSBkYXRhIGNvbGxlY3Rpb24g
+eW91ciBsYXRlc3Qgc2Vuc29yIHN1aXRlIHRoYXQgaW5jbHVkZXMgMlggTGlk
+YXIsIDJYIEludGVsIFJlYWxzZW5zZSwgNFggQmFzbGVyLCBHUFMsIElNVSwg
+YW5kIGEgaGFuZGZ1bCBvZiBtaXNjLiBzZXJpYWwgc2Vuc29ycy4gQnV0IHdo
+eSBwYXkgZm9yIGhhcmR3YXJlIHRoYXQgeW91IGxpdGVyYWxseSB3b24ndCB1
+c2Ugd2hlbiB5b3UgY2FuIGJ1aWxkIHRoZSBjb3JyZWN0IHNvbHV0aW9uIGZv
+ciB5b3VyIG5lZWRzIHRvZGF5IHRoYXQgcHJvdGVjdHMgZm9yIHRoZSBmdXR1
+cmUsIGZvciBsZXNzPwoKRlBHQXMgYXJlIG9wdGltYWwgZm9yIHBlcmZvcm1p
+bmcgc3BlY2lmaWMgdGFza3MgbmVhciBpbnN0YW50YW5lb3VzbHksIHVubGlr
+ZSBhIENQVSB0aGF0IG11c3QgcXVldWUgdGhlc2Ugd29ya2xvYWRzLiBJbiB0
+aGUgcm9sZSBvZiBjZW50cmFsIGRhdGEgYWdncmVnYXRvciBidWZmZXJpbmcg
+aHVnZSBhbW91bnRzIG9mIGRhdGEgdG8gaGlnaC1zcGVlZCBzdG9yYWdlIGZv
+ciBvZmZsaW5lIHByb2Nlc3NpbmcsIEZQR0FzIG9mZmVyIHRyZW1lbmRvdXNs
+eSB0aWdodCBzeW5jaHJvbml6YXRpb24sIHRpbWVzdGFtcGluZywgYW5kIHRo
+ZXJlIHNpbXBseSB3aWxsIG5vdCBiZSBhbnkgZGF0YSBjb3JydXB0aW9uLCBm
+cmFtZSB0ZWFyaW5nLCBvciB0aGUgbmVlZCB0byB0aHJvdHRsZSBmcHMsIGV2
+ZW4gd2l0aCBkb3plbnMgb2YgaGlnaC1zcGVlZC9oaWdoLXJlcyBpbnB1dCBj
+aGFubmVscyAoR01TTCwgUENJZSwgRXRoZXJuZXQpLiBXaGlsZSBGUEdBcyBn
+ZW5lcmFsbHkgY29uc3VtZSBtb3JlIHBvd2VyIHRoYW4gQ1BVcyBvciBHUFVz
+LCB0aGV5J3JlIGFjdHVhbGx5IG1vcmUgZWZmaWNpZW50IGluIHRoZSByb2xl
+IG9mIGRhdGEgYWdncmVnYXRvci4KClRoZSBTbWFydFN0aWNrJ3MgZHJpdmlu
+ZyByZXF1aXJlbWVudHMgYXJlIGhhdmluZyBidWxsZXRwcm9vZiByZWxpYWJp
+bGl0eSAoc28gYXMgdG8gcmVkdWNlIHRoZSBuZWVkIGZvciB0cmlhZ2Ugc3Vw
+cG9ydCkgYW5kIHRoZSBhYmlsaXR5IHRvIHN1cHBvcnQgYW4gZXZlci1leHBh
+bmRpbmcgc3VpdGUgb2YgaW5jcmVhc2luZ2x5IGhpZ2hlciByZXNvbHV0aW9u
+L2JhbmR3aWR0aC9mcmFtZSByYXRlIHNlbnNvcnMuIEkuZS4sIFlvdSBuZWVk
+IHRoZSBidWxsZXRwcm9vZiByZWxpYWJpbGl0eSBvZiBhbiBlbWJlZGRlZCBt
+aWNyb2NvbnRyb2xsZXIgc29sdXRpb24gKHlvdSB0dXJuIGl0IG9uLCBhbmQg
+aXQgYWx3YXlzIGp1c3Qgd29ya3MpLCBhbmQgeW91IGNhbid0IGhhdmUgeW91
+ciBoYXJkd2FyZSBzZWxlY3Rpb24gY29uc3RyYWluIHlvdXIgZGF0YSB0ZWFt
+IChvciBhbnkgb3RoZXIgdGVhbSkgZnJvbSBhZGRpbmcgdGhlIGxhdGVzdCBz
+ZW5zb3IgZHUgam91ciAobXVsdGkvaHlwZXJzcGVjdHJhbCwgdGhlcm1hbCwg
+U1dJUiwgZXRjLikgNCB5ZWFycyBmcm9tIG5vdy4gSWYgdGhlIEZQR0EgU21h
+cnRTdGljayBkb2Vzbid0IHN1cHBvcnQgc29tZSBleGNpdGluZyBuZXcgc2Vu
+c29yIGluIDIwMjgsIHdlIGNhbiBmbGFzaCB0aGUgRUVQUk9NIG9uIHRoZSBG
+UEdBIGluIHRoZSBmaWVsZCBhbmQgc3VkZGVubHkgdGhlIGhhcmR3YXJlIHlv
+dSBuZWVkIHRvIHN1cHBvcnQgdGhhdCBzZW5zb3Igc2ltcGx5IGV4aXN0cy4g
+WW91IHdvdWxkbid0IG5lZWQgdG8gZm9yZWdvIHRoYXQgZGF0YSBjb2xsZWN0
+aW9uIG9wcG9ydHVuaXR5IG9yIHByZW1hdHVyZWx5IHVwZ3JhZGUgaGFyZHdh
+cmUgdG8gdGhlIEpldHNvbiBHb3JpbGxhIEFHWCBvciB3aGF0ZXZlciB0aGV5
+J2xsIGhhdmUgY29tZSB1cCB3aXRoIGJ5IHRoZW4uCgpIYXBweSB0byBoYXZl
+IGEgY2FsbCB0b21vcnJvdyB0byB0YWxrIHRocm91Z2ggdGhpcyBzb21lIG1v
+cmUuCgoKICAgQ2hyaXMgTGF1ZGFuZG8KCiAgIFByZXNpZGVudAoKICAgMzEw
+LTk2OC0xMTc4CgpbY2lkOmltYWdlMDAxLnBuZ0AwMURCMTBBRi40MjNENUFD
+MF0KCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkZyb206IENo
+cmlzIExhdWRhbmRvIDxjaHJpc0BsYXVkYW5kby5jb208bWFpbHRvOmNocmlz
+QGxhdWRhbmRvLmNvbT4+ClNlbnQ6IFdlZG5lc2RheSwgU2VwdGVtYmVyIDI1
+LCAyMDI0IDEwOjMyIEFNClRvOiBXaWxsZSwgSmVmZiA8amVmZi53aWxsZUBj
+b3J0ZXZhLmNvbTxtYWlsdG86amVmZi53aWxsZUBjb3J0ZXZhLmNvbT4+OyBM
+aW5hcmVzLCBKdWxpZW4gPGh0dHBzOi8vdXJsZGVmZW5zZS5wcm9vZnBvaW50
+LmNvbS92Mi91cmw/dT1odHRwLTNBX19qdWxpZW4ubGkmZD1Ed0lGYVEmYz1l
+dUdac3RjYVREbGx2aW1FTjhiN2pYcndxT2YtdjVBX0NkcGduVmZpaU1NJnI9
+NUpabWFXRlZBUWx5djl3N0hieGU0UkFjWXcwWUR2aWtlVWZJVTk2RHZqNCZt
+PVp1MGY4REN4OVZCVHRkVXQ3T2NOMnktYklsVDR4RnI1MUQweFVhRUpXYTMz
+NXlkc0JrSXFmb042ZEl1UExkTWsmcz0yWGhyNS1XRWpnZDA2WDFQdnBCQTVO
+OUhYNk43RDAxNG1CVllmQ2VrcEhnJmU9bmFyZXNAY29ydGV2YS5jb208bWFp
+bHRvOmp1bGllbi5saW5hcmVzQGNvcnRldmEuY29tPj4KQ2M6IG1hdHRAb2J0
+ZWNobmljLmNvbTxtYWlsdG86bWF0dEBvYnRlY2huaWMuY29tPiA8bWF0dEBv
+YnRlY2huaWMuY29tPG1haWx0bzptYXR0QG9idGVjaG5pYy5jb20+PjsgVGlt
+IERvY3RvciA8dGltQGxhdWRhbmRvLmNvbTxtYWlsdG86dGltQGxhdWRhbmRv
+LmNvbT4+OyBLeWxlIFdlbGxzIDxreWxlQGxhdWRhbmRvLmNvbTxtYWlsdG86
+a3lsZUBsYXVkYW5kby5jb20+PjsgSmFnZW5uYXRoIEhhcmkgPGhhcmlAbGF1
+ZGFuZG8uY29tPG1haWx0bzpoYXJpQGxhdWRhbmRvLmNvbT4+OyBTdGV2ZSBC
+YWJpbiA8c3RldmVAbGF1ZGFuZG8uY29tPG1haWx0bzpzdGV2ZUBsYXVkYW5k
+by5jb20+PjsgSWx5YSBGYXN0b3ZldHMgPGlseWFAbGF1ZGFuZG8uY29tPG1h
+aWx0bzppbHlhQGxhdWRhbmRvLmNvbT4+OyBDYXJsIFNjaHJvZWRsIDxjYXJs
+QGxhdWRhbmRvLmNvbTxtYWlsdG86Y2FybEBsYXVkYW5kby5jb20+PgpTdWJq
+ZWN0OiBSZTogUk9NIC0gTCZBIE5SRSBmb3IgRlBHQSBTbWFydFN0aWNrIEdl
+bi4gNgoKSW4gYmV0d2VlbiBtZWV0aW5ncywgSmVmZi4gIzMgaGFzIHVzIHN1
+cHBseWluZyBoYXJkd2FyZSBhbmQgIzQgaXMgYWxsIGluLCB5ZXMuIFdpbGwg
+ZWxhYm9yYXRlIG9uIEdQVSBTb00gdnMuIEZQR0EgZm9yIHlvdXIgbmVlZHMg
+dGhpcyBhZnRlcm5vb24uIFdlIGNvdWxkIGFsd2F5cyBtYWtlIGEgaHlicmlk
+LCBidHcuLi4KCkxhdWRhbmRvCl9fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fCkZyb206IFdpbGxlLCBKZWZmIDxqZWZmLndpbGxlQGNvcnRldmEu
+Y29tPG1haWx0bzpqZWZmLndpbGxlQGNvcnRldmEuY29tPj4KU2VudDogV2Vk
+bmVzZGF5LCBTZXB0ZW1iZXIgMjUsIDIwMjQgODo1NzowMCBBTQpUbzogQ2hy
+aXMgTGF1ZGFuZG8gPGNocmlzQGxhdWRhbmRvLmNvbTxtYWlsdG86Y2hyaXNA
+bGF1ZGFuZG8uY29tPj47IExpbmFyZXMsIEp1bGllbiA8aHR0cHM6Ly91cmxk
+ZWZlbnNlLnByb29mcG9pbnQuY29tL3YyL3VybD91PWh0dHAtM0FfX2p1bGll
+bi5saSZkPUR3SUZhUSZjPWV1R1pzdGNhVERsbHZpbUVOOGI3alhyd3FPZi12
+NUFfQ2RwZ25WZmlpTU0mcj01SlptYVdGVkFRbHl2OXc3SGJ4ZTRSQWNZdzBZ
+RHZpa2VVZklVOTZEdmo0Jm09WnUwZjhEQ3g5VkJUdGRVdDdPY04yeS1iSWxU
+NHhGcjUxRDB4VWFFSldhMzM1eWRzQmtJcWZvTjZkSXVQTGRNayZzPTJYaHI1
+LVdFamdkMDZYMVB2cEJBNU45SFg2TjdEMDE0bUJWWWZDZWtwSGcmZT1uYXJl
+c0Bjb3J0ZXZhLmNvbTxtYWlsdG86anVsaWVuLmxpbmFyZXNAY29ydGV2YS5j
+b20+PgpDYzogbWF0dEBvYnRlY2huaWMuY29tPG1haWx0bzptYXR0QG9idGVj
+aG5pYy5jb20+IDxtYXR0QG9idGVjaG5pYy5jb208bWFpbHRvOm1hdHRAb2J0
+ZWNobmljLmNvbT4+OyBUaW0gRG9jdG9yIDx0aW1AbGF1ZGFuZG8uY29tPG1h
+aWx0bzp0aW1AbGF1ZGFuZG8uY29tPj47IEt5bGUgV2VsbHMgPGt5bGVAbGF1
+ZGFuZG8uY29tPG1haWx0bzpreWxlQGxhdWRhbmRvLmNvbT4+OyBKYWdlbm5h
+dGggSGFyaSA8aGFyaUBsYXVkYW5kby5jb208bWFpbHRvOmhhcmlAbGF1ZGFu
+ZG8uY29tPj47IFN0ZXZlIEJhYmluIDxzdGV2ZUBsYXVkYW5kby5jb208bWFp
+bHRvOnN0ZXZlQGxhdWRhbmRvLmNvbT4+OyBJbHlhIEZhc3RvdmV0cyA8aWx5
+YUBsYXVkYW5kby5jb208bWFpbHRvOmlseWFAbGF1ZGFuZG8uY29tPj47IENh
+cmwgU2Nocm9lZGwgPGNhcmxAbGF1ZGFuZG8uY29tPG1haWx0bzpjYXJsQGxh
+dWRhbmRvLmNvbT4+ClN1YmplY3Q6IFJFOiBST00gLSBMJkEgTlJFIGZvciBG
+UEdBIFNtYXJ0U3RpY2sgR2VuLiA2CgoKQ2hyaXMsCgpDb3VsZCB5b3UgcGxl
+YXNlIGVsYWJvcmF0ZSBvbiB0aGUgcmVhc29uIGZvciBjaGFuZ2luZyBmcm9t
+IE9yaW4gTlggdG8gYW4gQU1EIHNvbHV0aW9uPyBXaGF0IGFyZSB0aGUgcHJv
+cyBhbmQgY29ucyBvZiB0aGUgdHdvPwoKCgpUbyBjb25maXJtIG15IHVuZGVy
+c3RhbmRpbmcgb2YgdGhlIG9wdGlvbnMgYmVsb3csICMzIGlzIGZvciBDb3J0
+ZXZhIHN1cHBseWluZyBhbGwgaGFyZHdhcmUgYW5kIEwmQSBzdXBwbHlpbmcg
+c29mdHdhcmUgYW5kIHN1cHBvcnQ/ICM0IHdvdWxkIGluY2x1ZGUgTCZBIGRl
+c2lnbmVkIGFuZCBidWlsdCBoYXJkd2FyZSAoeDE1MCksIHNvZnR3YXJlLCBh
+bmQgc3VwcG9ydD8KCgoKVGhhbmsgeW91LAoKCgpKZWZmIFdpbGxlCgoKCkZy
+b206IENocmlzIExhdWRhbmRvIDxjaHJpc0BsYXVkYW5kby5jb208bWFpbHRv
+OmNocmlzQGxhdWRhbmRvLmNvbT4+ClNlbnQ6IFdlZG5lc2RheSwgU2VwdGVt
+YmVyIDI1LCAyMDI0IDEwOjI5IEFNClRvOiBMaW5hcmVzLCBKdWxpZW4gPGh0
+dHBzOi8vdXJsZGVmZW5zZS5wcm9vZnBvaW50LmNvbS92Mi91cmw/dT1odHRw
+LTNBX19qdWxpZW4ubGkmZD1Ed0lGYVEmYz1ldUdac3RjYVREbGx2aW1FTjhi
+N2pYcndxT2YtdjVBX0NkcGduVmZpaU1NJnI9NUpabWFXRlZBUWx5djl3N0hi
+eGU0UkFjWXcwWUR2aWtlVWZJVTk2RHZqNCZtPVp1MGY4REN4OVZCVHRkVXQ3
+T2NOMnktYklsVDR4RnI1MUQweFVhRUpXYTMzNXlkc0JrSXFmb042ZEl1UExk
+TWsmcz0yWGhyNS1XRWpnZDA2WDFQdnBCQTVOOUhYNk43RDAxNG1CVllmQ2Vr
+cEhnJmU9bmFyZXNAY29ydGV2YS5jb208bWFpbHRvOmp1bGllbi5saW5hcmVz
+QGNvcnRldmEuY29tPj47IFdpbGxlLCBKZWZmIDxqZWZmLndpbGxlQGNvcnRl
+dmEuY29tPG1haWx0bzpqZWZmLndpbGxlQGNvcnRldmEuY29tPj4KQ2M6IG1h
+dHRAb2J0ZWNobmljLmNvbTxtYWlsdG86bWF0dEBvYnRlY2huaWMuY29tPjsg
+VGltIERvY3RvciA8dGltQGxhdWRhbmRvLmNvbTxtYWlsdG86dGltQGxhdWRh
+bmRvLmNvbT4+OyBLeWxlIFdlbGxzIDxreWxlQGxhdWRhbmRvLmNvbTxtYWls
+dG86a3lsZUBsYXVkYW5kby5jb20+PjsgSmFnZW5uYXRoIEhhcmkgPGhhcmlA
+bGF1ZGFuZG8uY29tPG1haWx0bzpoYXJpQGxhdWRhbmRvLmNvbT4+OyBTdGV2
+ZSBCYWJpbiA8c3RldmVAbGF1ZGFuZG8uY29tPG1haWx0bzpzdGV2ZUBsYXVk
+YW5kby5jb20+PjsgSWx5YSBGYXN0b3ZldHMgPGlseWFAbGF1ZGFuZG8uY29t
+PG1haWx0bzppbHlhQGxhdWRhbmRvLmNvbT4+OyBDYXJsIFNjaHJvZWRsIDxj
+YXJsQGxhdWRhbmRvLmNvbTxtYWlsdG86Y2FybEBsYXVkYW5kby5jb20+PgpT
+dWJqZWN0OiBbRVhURVJOQUxdIFJPTSAtIEwmQSBOUkUgZm9yIEZQR0EgU21h
+cnRTdGljayBHZW4uIDYKCgoKSGkgSnVsaWVuICYgSmVmZiwKCgoKSGVyZSBp
+cyBhIHJvdWdoIG9yZGVyIG9mIG1hZ25pdHVkZSBidWRnZXQgZm9yIHRoZSBk
+ZXZlbG9wbWVudCBvZiBhbiBGUEdBLWJhc2VkIHNvbHV0aW9uIGZvciB5b3Vy
+IG5leHQgZ2VuZXJhdGlvbiBTbWFydFN0aWNrLiBJdCdzIGNvbWluZyBpbiBo
+aWdoZXIgdGhhbiBJIGhvcGVkLCBidXQgaXQgY2FwdHVyZXMgZXZlcnl0aGlu
+ZyBmb3IgdGhlIDcteWVhciBwcm9ncmFtIGxpZmUuIEluIHJldmlldywgdGhl
+IG9wdGlvbnMgYXJlOgoKCgoxLiAgICAgICAkNy41TSB0byBsZWFzZSBBZ0Nl
+cHRpb24gQ29ydGV4ICg1LXllYXJzKQoKMi4gICAgICAgJDZNIHRvIGJ1eSAr
+IGxpY2Vuc2UgQ29ydGV4ICg1LXllYXJzKQoKMy4gICAgICAgJDQuNU0gZm9y
+IEwmQSBOUkUgb24gQ09UUyBlZGdlIGNvbXB1dGVyICg1LXllYXJzKQoKNC4g
+ICAgICAgJDMtMy41TSBmb3IgTCZBIE5SRSBmb3IgdGhlICJjb3JyZWN0IiBG
+UEdBIHNvbHV0aW9uICg3LVllYXJzKQoKCgpXZSB3b3VsZCBzb2xpZGlmeSB0
+aGUgYnVkZ2V0IHdpdGhpbiB0aGUgZmlyc3QgMyB3ZWVrcyBvZiB3b3JrIChQ
+aGFzZSAxKSBhZnRlciByZXNlYXJjaCAmIGRlZmluaW5nIHRoZSBlbmdpbmVl
+cmluZyByZXF1aXJlbWVudHMgd2l0aCBKZWZmLCBldCBhbC4gSW1wb3J0YW50
+IHRvIG5vdGUgdGhhdCB0aGUgYnVsayBvZiB0aGUgY29zdHMgZm9yIHRoaXMg
+b3B0aW9uIGFyZSBpbmN1cnJlZCBpbiB5ZWFyIDEgJiAyLiBOb3Qgc3VyZSBp
+ZiB0aGF0IGppdmVzIHdpdGggeW91ciBjb3N0IHJlZHVjdGlvbiBtYW5kYXRl
+LgoKCgpKZWZmIC0gaGVyZSBhcmUgdHdvIGxpbmtzIHRvIHRoZSBGUEdBIGRl
+di4gYm9hcmQgKExpbnV4IGJhc2VkKSBhbmQgMTJYIGNoYW5uZWwgR01TTDIg
+ZGF1Z2h0ZXIgYm9hcmQgd2UndmUgc2VsZWN0ZWQuIE91ciBwbGFuIHNlZWtz
+IHRvIGdldCB0aGUgZmlybXdhcmUgJiBzb2Z0d2FyZSBnb2luZyBBU0FQLCB0
+aGVuIGNvc3QgcmVkdWNlIGFmdGVyIHdlIGRlcGxveSB0aGUgUG9DJ3MgaW4g
+MjAyNSBhaGVhZCBvZiBhIGZ1bGwgMjAyNiByb2xsb3V0OgoKCgpodHRwczov
+L3VybGRlZmVuc2UucHJvb2Zwb2ludC5jb20vdjIvdXJsP3U9SHR0cHMtM0Ff
+X3d3dy54aWxpbnguY29tX3Byb2R1Y3RzX2JvYXJkcy0yRGFuZC0yRGtpdHNf
+emN1MTA2Lmh0bWwmZD1Ed0lGYVEmYz1ldUdac3RjYVREbGx2aW1FTjhiN2pY
+cndxT2YtdjVBX0NkcGduVmZpaU1NJnI9NUpabWFXRlZBUWx5djl3N0hieGU0
+UkFjWXcwWUR2aWtlVWZJVTk2RHZqNCZtPVp1MGY4REN4OVZCVHRkVXQ3T2NO
+MnktYklsVDR4RnI1MUQweFVhRUpXYTMzNXlkc0JrSXFmb042ZEl1UExkTWsm
+cz1UcEVKM3dDSEJsejF1Z0syQ3NNZzRGZUZlR1lFSnNYUFR5bWpjXzEtVVBV
+JmU9PGh0dHBzOi8vdXJsZGVmZW5zZS5wcm9vZnBvaW50LmNvbS92Mi91cmw/
+dT1odHRwcy0zQV9fdXJsZGVmZW5zZS5jb21fdjNfLTVGLTVGSHR0cHMtM0Ff
+d3d3LnhpbGlueC5jb21fcHJvZHVjdHNfYm9hcmRzLTJEYW5kLTJEa2l0c196
+Y3UxMDYuaHRtbC01Ri01Ri0zQi0yMS0yMUVxOHJnZGtmYTlyLTVGeUp2Q1Rn
+LTIxeTM5QTBJVHBXUi01RlF1ZHdWeThwZjhsbUwtNUZSN0ZMcjE3d08yY29I
+TTlrRWd5US0yRHg5YkZlWEFPSTJwUmhneUJFNTVEbFQwaWY0Zm9VZWlwSFk0
+QS0yNCZkPUR3TUZhUSZjPWV1R1pzdGNhVERsbHZpbUVOOGI3alhyd3FPZi12
+NUFfQ2RwZ25WZmlpTU0mcj01SlptYVdGVkFRbHl2OXc3SGJ4ZTRSQWNZdzBZ
+RHZpa2VVZklVOTZEdmo0Jm09SktHZ21OcUJ5NGVlcHhwSUNOQnFwWFZQbVox
+b2ZZSlhWaUY2TUZtYVRfMTdRNlNVNml0MzBUY2FraE03ZE5GdyZzPUZueXgy
+enllbzUwbE9zeXVuVDRFam1RYXpfVkwwVF9jZjZIeXF2TEVqb2cmZT0+CgoK
+Cmh0dHBzOi8vdXJsZGVmZW5zZS5wcm9vZnBvaW50LmNvbS92Mi91cmw/dT1o
+dHRwcy0zQV9fd3d3LnhpbGlueC5jb21fcHJvZHVjdHNfYm9hcmRzLTJEYW5k
+LTJEa2l0c18xLTJEMWp4d3BzNi5odG1sJmQ9RHdJRmFRJmM9ZXVHWnN0Y2FU
+RGxsdmltRU44YjdqWHJ3cU9mLXY1QV9DZHBnblZmaWlNTSZyPTVKWm1hV0ZW
+QVFseXY5dzdIYnhlNFJBY1l3MFlEdmlrZVVmSVU5NkR2ajQmbT1adTBmOERD
+eDlWQlR0ZFV0N09jTjJ5LWJJbFQ0eEZyNTFEMHhVYUVKV2EzMzV5ZHNCa0lx
+Zm9ONmRJdVBMZE1rJnM9ZVNpejVwczZQYzNGLWVSWTFJbWZEV0VmZTdGTGQz
+QjAxb01FVUJtQlNsWSZlPTxodHRwczovL3VybGRlZmVuc2UucHJvb2Zwb2lu
+dC5jb20vdjIvdXJsP3U9aHR0cHMtM0FfX3VybGRlZmVuc2UuY29tX3YzXy01
+Ri01Rmh0dHBzLTNBX3d3dy54aWxpbnguY29tX3Byb2R1Y3RzX2JvYXJkcy0y
+RGFuZC0yRGtpdHNfMS0yRDFqeHdwczYuaHRtbC01Ri01Ri0zQi0yMS0yMUVx
+OHJnZGtmYTlyLTVGeUp2Q1RnLTIxeTM5QTBJVHBXUi01RlF1ZHdWeThwZjhs
+bUwtNUZSN0ZMcjE3d08yY29ITTlrRWd5US0yRHg5YkZlWEFPSTJwUmhneUJF
+NTVEbFQwaWY0Zm9YWExwY0VVdy0yNCZkPUR3TUZhUSZjPWV1R1pzdGNhVERs
+bHZpbUVOOGI3alhyd3FPZi12NUFfQ2RwZ25WZmlpTU0mcj01SlptYVdGVkFR
+bHl2OXc3SGJ4ZTRSQWNZdzBZRHZpa2VVZklVOTZEdmo0Jm09SktHZ21OcUJ5
+NGVlcHhwSUNOQnFwWFZQbVoxb2ZZSlhWaUY2TUZtYVRfMTdRNlNVNml0MzBU
+Y2FraE03ZE5GdyZzPVBuVXljeHVIZWNmQl9sc1o2a3V6WXBNMnhXTU9CN0NX
+OGI2RU5BRWloajQmZT0+CgoKClRob3VnaHRzPwoKCgogICBDaHJpcyBMYXVk
+YW5kbwoKICAgUHJlc2lkZW50CgogICAzMTAtOTY4LTExNzgKCltjaWQ6aW1h
+Z2UwMDEucG5nQDAxREIxMEFGLjQyM0Q1QUMwXQoKCg==
+
+--_000_SA1PR17MB481857535346A4CDEF9C3DD39C6B2SA1PR17MB4818namp_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-length: 34527
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40"><head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<!--[if !mso]><style>v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style><![endif]--><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+@font-face
+	{font-family:"Gotham Medium";
+	panose-1:0 0 0 0 0 0 0 0 0 0;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+p.xxmsonormal, li.xxmsonormal, div.xxmsonormal
+	{mso-style-name:x_x_msonormal;
+	margin:0in;
+	font-size:10.0pt;
+	font-family:"Calibri",sans-serif;}
+span.EmailStyle25
+	{mso-style-type:personal-reply;
+	font-family:"Aptos",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;
+	mso-ligatures:none;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-US" link=3D"blue" vlink=3D"purple" style=3D"word-wrap:brea=
+k-word">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">Hi Chris and team,<=
+o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">I want to say thank=
+ you for working with us to get to a solution that could meet needs on both=
+ sides.&nbsp;
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">Update from my end:=
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">I believe we are to=
+ a point with proposal #4 below where it is aligned with some of our ROI ta=
+rgets and what we=E2=80=99d like to get done.&nbsp; Seeing this as a potent=
+ial 7+ year solution is very appealing.&nbsp; I=E2=80=99ve passed
+ the proposal to the next approval level here where they prioritize larger =
+cost projects and ultimately decide where they want to allocate $.&nbsp; I=
+=E2=80=99ll be working on my end to ensure they understand the potential of=
+ the solution and the +/- of the different proposal
+ below.&nbsp; I really appreciate your write up below Chris as I can direct=
+ly pass this information along.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">We are now in the w=
+aiting game but I will continue to follow up with that team to see where th=
+ey are with considering and approving the proposal set forth.
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">Again thank you ver=
+y much for all the conversation and being willing to work together on multi=
+ple options.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">I will keep you all=
+ updated as I hear more on my end.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">Julien<o:p></o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<div style=3D"border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0in =
+0in 0in">
+<p class=3D"MsoNormal"><b><span style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif">From:</span></b><span style=3D"font-size:11.0pt;=
+font-family:&quot;Calibri&quot;,sans-serif"> Chris Laudando &lt;chris@lauda=
+ndo.com&gt;
+<br>
+<b>Sent:</b> Thursday, September 26, 2024 3:04 PM<br>
+<b>To:</b> Wille, Jeff &lt;jeff.wille@corteva.com&gt;<br>
+<b>Cc:</b> matt@obtechnic.com; Tim Doctor &lt;tim@laudando.com&gt;; Kyle We=
+lls &lt;kyle@laudando.com&gt;; Jagennath Hari &lt;hari@laudando.com&gt;; St=
+eve Babin &lt;steve@laudando.com&gt;; Ilya Fastovets &lt;ilya@laudando.com&=
+gt;; Carl Schroedl &lt;carl@laudando.com&gt;; Linares, Julien &lt;julien.li=
+nares@corteva.com&gt;<br>
+<b>Subject:</b> [EXTERNAL] Re: ROM - L&amp;A NRE for FPGA SmartStick Gen. 6=
+<o:p></o:p></span></p>
+</div>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<div>
+<p class=3D"MsoNormal" style=3D"mso-line-height-alt:.75pt"><span style=3D"f=
+ont-size:1.0pt;font-family:&quot;Arial&quot;,sans-serif;color:white"><o:p><=
+/o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal" style=3D"mso-line-height-alt:.75pt"><span style=3D"f=
+ont-size:1.0pt;color:white"><o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black">Hi Jeff - You want &quot=
+;programmable hardware&quot; if this device is going to be in service for t=
+he next 7-years as phenomics booms.&nbsp;<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div>
+<p class=3D"MsoNormal"><u><span style=3D"color:black">Summary:</span></u><s=
+pan style=3D"color:black"><o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div>
+<p class=3D"MsoNormal"><b><span style=3D"color:black">Jetson Orin NX (or ot=
+her GPU/CPU SoM):</span></b><span style=3D"color:black">&nbsp;Best suited t=
+o AI/ML capabilities at the edge, can handle moderate sensor setups (quanti=
+ty/resolution/fps/bandwidth/latency), fast
+ development cycle. Good general solution, but if you need perfectly data i=
+ntegrity or want to scale to a larger number of sensors, FPGAs are a better=
+ choice.<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div>
+<p class=3D"MsoNormal"><b><span style=3D"color:black">FPGA:</span></b><span=
+ style=3D"color:black">&nbsp;Bulletproof real-time deterministic performanc=
+e, sensor scalability, and guaranteed data integrity, especially when deali=
+ng with multiple high-bandwidth sensors. Down
+ side is that FPGA's require special expertise and take more time to develo=
+p (weeks/months vs. days/weeks)...which we have.<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<table class=3D"MsoNormalTable" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" width=3D"599" style=3D"width:449.0pt;border-collapse:collapse;border=
+-spacing: 0px;box-sizing: border-box">
+<tbody>
+<tr style=3D"height:17.25pt">
+<td width=3D"129" style=3D"width:97.0pt;border:solid windowtext 1.0pt;paddi=
+ng:.75pt .75pt .75pt .75pt;height:17.25pt;border-color:initial">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><b><spa=
+n style=3D"color:black">Feature</span></b><span style=3D"color:black"><o:p>=
+</o:p></span></p>
+</td>
+<td width=3D"240" style=3D"width:2.5in;border:solid windowtext 1.0pt;border=
+-left:none;padding:.75pt .75pt .75pt .75pt;height:17.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><b><spa=
+n style=3D"color:black">FPGA Solution</span></b><span style=3D"color:black"=
+><o:p></o:p></span></p>
+</td>
+<td width=3D"229" style=3D"width:172.0pt;border:solid windowtext 1.0pt;bord=
+er-left:none;padding:.75pt .75pt .75pt .75pt;height:17.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><b><spa=
+n style=3D"color:black">Jetson Orin NX</span></b><span style=3D"color:black=
+"><o:p></o:p></span></p>
+</td>
+</tr>
+<tr style=3D"height:47.25pt">
+<td width=3D"129" style=3D"width:97.0pt;border:solid windowtext 1.0pt;borde=
+r-top:none;padding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><b><spa=
+n style=3D"color:black">Real-Time Data Collection</span></b><span style=3D"=
+color:black"><o:p></o:p></span></p>
+</td>
+<td width=3D"240" style=3D"width:2.5in;border-top:none;border-left:none;bor=
+der-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;paddi=
+ng:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Excellent for deterministic, real-time collection with=
+ no frame tearing or loss<o:p></o:p></span></p>
+</td>
+<td width=3D"229" style=3D"width:172.0pt;border-top:none;border-left:none;b=
+order-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;pad=
+ding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Good, but OS and software layers may introduce slight =
+delays and variability<o:p></o:p></span></p>
+</td>
+</tr>
+<tr style=3D"height:47.25pt">
+<td width=3D"129" style=3D"width:97.0pt;border:solid windowtext 1.0pt;borde=
+r-top:none;padding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><b><spa=
+n style=3D"color:black">Customizability</span></b><span style=3D"color:blac=
+k"><o:p></o:p></span></p>
+</td>
+<td width=3D"240" style=3D"width:2.5in;border-top:none;border-left:none;bor=
+der-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;paddi=
+ng:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Fully customizable at the hardware level for specific =
+sensors and protocols<o:p></o:p></span></p>
+</td>
+<td width=3D"229" style=3D"width:172.0pt;border-top:none;border-left:none;b=
+order-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;pad=
+ding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Flexible, but limited to the SoC=E2=80=99s built-in in=
+terfaces and software stack<o:p></o:p></span></p>
+</td>
+</tr>
+<tr style=3D"height:47.25pt">
+<td width=3D"129" style=3D"width:97.0pt;border:solid windowtext 1.0pt;borde=
+r-top:none;padding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><b><spa=
+n style=3D"color:black">Data Integrity</span></b><span style=3D"color:black=
+"><o:p></o:p></span></p>
+</td>
+<td width=3D"240" style=3D"width:2.5in;border-top:none;border-left:none;bor=
+der-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;paddi=
+ng:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Hardware-level data integrity guarantees no throttling=
+<o:p></o:p></span></p>
+</td>
+<td width=3D"229" style=3D"width:172.0pt;border-top:none;border-left:none;b=
+order-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;pad=
+ding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Strong, but potential bottlenecks from software and OS=
+ processes<o:p></o:p></span></p>
+</td>
+</tr>
+<tr style=3D"height:47.25pt">
+<td width=3D"129" style=3D"width:97.0pt;border:solid windowtext 1.0pt;borde=
+r-top:none;padding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><b><spa=
+n style=3D"color:black">Sensor Scalability</span></b><span style=3D"color:b=
+lack"><o:p></o:p></span></p>
+</td>
+<td width=3D"240" style=3D"width:2.5in;border-top:none;border-left:none;bor=
+der-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;paddi=
+ng:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Easily scales to handle many sensors with parallelism<=
+o:p></o:p></span></p>
+</td>
+<td width=3D"229" style=3D"width:172.0pt;border-top:none;border-left:none;b=
+order-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;pad=
+ding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Handles moderate sensor setups, limited by I/O bandwid=
+th and system resources<o:p></o:p></span></p>
+</td>
+</tr>
+<tr style=3D"height:47.25pt">
+<td width=3D"129" style=3D"width:97.0pt;border:solid windowtext 1.0pt;borde=
+r-top:none;padding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><b><spa=
+n style=3D"color:black">AI/ML Capabilities</span></b><span style=3D"color:b=
+lack"><o:p></o:p></span></p>
+</td>
+<td width=3D"240" style=3D"width:2.5in;border-top:none;border-left:none;bor=
+der-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;paddi=
+ng:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Can implement custom AI models with low latency<o:p></=
+o:p></span></p>
+</td>
+<td width=3D"229" style=3D"width:172.0pt;border-top:none;border-left:none;b=
+order-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;pad=
+ding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Superior AI/ML performance with Nvidia Ampere GPU and =
+CUDA support<o:p></o:p></span></p>
+</td>
+</tr>
+<tr style=3D"height:32.25pt">
+<td width=3D"129" style=3D"width:97.0pt;border:solid windowtext 1.0pt;borde=
+r-top:none;padding:.75pt .75pt .75pt .75pt;height:32.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><b><spa=
+n style=3D"color:black">Power Efficiency</span></b><span style=3D"color:bla=
+ck"><o:p></o:p></span></p>
+</td>
+<td width=3D"240" style=3D"width:2.5in;border-top:none;border-left:none;bor=
+der-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;paddi=
+ng:.75pt .75pt .75pt .75pt;height:32.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Generally lower power usage for real-time applications=
+<o:p></o:p></span></p>
+</td>
+<td width=3D"229" style=3D"width:172.0pt;border-top:none;border-left:none;b=
+order-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;pad=
+ding:.75pt .75pt .75pt .75pt;height:32.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Moderate to high power consumption depending on load<o=
+:p></o:p></span></p>
+</td>
+</tr>
+<tr style=3D"height:47.25pt">
+<td width=3D"129" style=3D"width:97.0pt;border:solid windowtext 1.0pt;borde=
+r-top:none;padding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><b><spa=
+n style=3D"color:black">Ease of Development</span></b><span style=3D"color:=
+black"><o:p></o:p></span></p>
+</td>
+<td width=3D"240" style=3D"width:2.5in;border-top:none;border-left:none;bor=
+der-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;paddi=
+ng:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Complex hardware development, longer development cycle=
+s<o:p></o:p></span></p>
+</td>
+<td width=3D"229" style=3D"width:172.0pt;border-top:none;border-left:none;b=
+order-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;pad=
+ding:.75pt .75pt .75pt .75pt;height:47.25pt">
+<p class=3D"MsoNormal" align=3D"center" style=3D"text-align:center"><span s=
+tyle=3D"color:black">Easier software-based development, quick iteration wit=
+h high-level frameworks<o:p></o:p></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div>
+<p class=3D"MsoNormal"><u><span style=3D"color:black">Elaborating:</span></=
+u><span style=3D"color:black"><o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black">GPUs are optimal for par=
+allel processing, which is why they're great for deep learning and performi=
+ng ML inference. But you aren't using any of the cores on your Jetson TX2 S=
+oMs because that isn't the purpose of
+ the SmartStick. The driving engineering requirement behind selecting an Nv=
+idia Jetson SoM of any kind, from Nano to Orin AGX, is that you intend to p=
+erform
+<b><i>ML inference at the edge</i></b>. The SmartStick is collecting a lot =
+of data at the edge, but the only edge inference that you've ever proactive=
+ly mentioned was the idea of a model to detect when a person or cord was oc=
+cluding the FOV and interrupting
+ the <b><i>data collection.</i></b>&nbsp;It is true that the CPU cores on t=
+he Orin NX are vastly superior to those found on your present TX2s, so I'm =
+confident AgCeption Cortex can support pure data collection your latest sen=
+sor suite that includes 2X Lidar, 2X
+ Intel Realsense, 4X Basler, GPS, IMU, and a handful of misc. serial sensor=
+s. But why pay for hardware that you literally won't use when you can build=
+ the correct solution for your needs today that protects for the future, fo=
+r less?&nbsp;<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black">FPGAs are optimal for pe=
+rforming specific tasks near instantaneously, unlike a CPU that must queue =
+these workloads. In the role of central data aggregator buffering huge amou=
+nts of data to high-speed storage for
+ offline processing, FPGAs offer tremendously tight synchronization, timest=
+amping, and there simply will not be any data corruption, frame tearing, or=
+ the need to throttle fps, even with dozens of high-speed/high-res input ch=
+annels (GMSL, PCIe, Ethernet). While
+ FPGAs generally consume more power than CPUs or GPUs, they're actually mor=
+e efficient in the role of data aggregator.&nbsp;<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black">The SmartStick's driving=
+ requirements are having bulletproof reliability (so as to reduce the need =
+for triage support) and the ability to support an ever-expanding suite of i=
+ncreasingly higher resolution/bandwidth/frame
+ rate sensors. I.e., You need the bulletproof reliability of an embedded mi=
+crocontroller solution (you turn it on, and it always just works), and you =
+can't have your hardware selection constrain your data team (or any other t=
+eam) from adding the latest sensor
+ du jour (multi/hyperspectral, thermal, SWIR, etc.) 4 years from now. If th=
+e FPGA SmartStick doesn't support some exciting new sensor in 2028, we can =
+flash the EEPROM on the FPGA in the field and suddenly the hardware you nee=
+d to support that sensor simply
+ exists. You wouldn't need to forego that data collection opportunity or pr=
+ematurely upgrade hardware to the Jetson Gorilla AGX or whatever they'll ha=
+ve come up with by then.&nbsp;<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black">Happy to have a call tom=
+orrow to talk through this some more.<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div id=3D"Signature">
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black">&nbsp;&nbsp; Chris Laudando</span><span style=3D"font-size=
+:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black">&nbsp;&nbsp; President</span><span style=3D"font-size:11.0=
+pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black">&nbsp;&nbsp; 310-968-1178</span><span style=3D"font-size:1=
+1.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black"><img border=3D"0" width=3D"196" height=3D"30" style=3D"wid=
+th:2.0416in;height:.3166in" id=3D"Picture_x0020_1" src=3D"cid:image001.png@=
+01DB10AF.423D5AC0"></span><span style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+<div class=3D"MsoNormal" align=3D"center" style=3D"text-align:center">
+<hr size=3D"2" width=3D"98%" align=3D"center">
+</div>
+<div id=3D"divRplyFwdMsg">
+<p class=3D"MsoNormal"><b><span style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif;color:black">From:</span></b><span style=3D"font-=
+size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"> Chris =
+Laudando &lt;<a href=3D"mailto:chris@laudando.com">chris@laudando.com</a>&g=
+t;<br>
+<b>Sent:</b> Wednesday, September 25, 2024 10:32 AM<br>
+<b>To:</b> Wille, Jeff &lt;<a href=3D"mailto:jeff.wille@corteva.com">jeff.w=
+ille@corteva.com</a>&gt;; Linares, Julien &lt;<a href=3D"mailto:julien.lina=
+res@corteva.com">julien.linares@corteva.com</a>&gt;<br>
+<b>Cc:</b> <a href=3D"mailto:matt@obtechnic.com">matt@obtechnic.com</a> &lt=
+;<a href=3D"mailto:matt@obtechnic.com">matt@obtechnic.com</a>&gt;; Tim Doct=
+or &lt;<a href=3D"mailto:tim@laudando.com">tim@laudando.com</a>&gt;; Kyle W=
+ells &lt;<a href=3D"mailto:kyle@laudando.com">kyle@laudando.com</a>&gt;;
+ Jagennath Hari &lt;<a href=3D"mailto:hari@laudando.com">hari@laudando.com<=
+/a>&gt;; Steve Babin &lt;<a href=3D"mailto:steve@laudando.com">steve@laudan=
+do.com</a>&gt;; Ilya Fastovets &lt;<a href=3D"mailto:ilya@laudando.com">ily=
+a@laudando.com</a>&gt;; Carl Schroedl &lt;<a href=3D"mailto:carl@laudando.c=
+om">carl@laudando.com</a>&gt;<br>
+<b>Subject:</b> Re: ROM - L&amp;A NRE for FPGA SmartStick Gen. 6</span> <o:=
+p></o:p></p>
+<div>
+<p class=3D"MsoNormal">&nbsp;<o:p></o:p></p>
+</div>
+</div>
+<div>
+<div>
+<div>
+<p class=3D"MsoNormal">In between meetings, Jeff. #3 has us supplying hardw=
+are and #4 is all in, yes. Will elaborate on GPU SoM vs. FPGA for your need=
+s this afternoon. We could always make a hybrid, btw...<o:p></o:p></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+<div>
+<p class=3D"MsoNormal">Laudando&nbsp;<o:p></o:p></p>
+</div>
+</div>
+<div class=3D"MsoNormal" align=3D"center" style=3D"text-align:center">
+<hr size=3D"2" width=3D"98%" align=3D"center">
+</div>
+<div id=3D"x_divRplyFwdMsg">
+<p class=3D"MsoNormal"><b><span style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif;color:black">From:</span></b><span style=3D"font-=
+size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"> Wille,=
+ Jeff &lt;<a href=3D"mailto:jeff.wille@corteva.com">jeff.wille@corteva.com<=
+/a>&gt;<br>
+<b>Sent:</b> Wednesday, September 25, 2024 8:57:00 AM<br>
+<b>To:</b> Chris Laudando &lt;<a href=3D"mailto:chris@laudando.com">chris@l=
+audando.com</a>&gt;; Linares, Julien &lt;<a href=3D"mailto:julien.linares@c=
+orteva.com">julien.linares@corteva.com</a>&gt;<br>
+<b>Cc:</b> <a href=3D"mailto:matt@obtechnic.com">matt@obtechnic.com</a> &lt=
+;<a href=3D"mailto:matt@obtechnic.com">matt@obtechnic.com</a>&gt;; Tim Doct=
+or &lt;<a href=3D"mailto:tim@laudando.com">tim@laudando.com</a>&gt;; Kyle W=
+ells &lt;<a href=3D"mailto:kyle@laudando.com">kyle@laudando.com</a>&gt;;
+ Jagennath Hari &lt;<a href=3D"mailto:hari@laudando.com">hari@laudando.com<=
+/a>&gt;; Steve Babin &lt;<a href=3D"mailto:steve@laudando.com">steve@laudan=
+do.com</a>&gt;; Ilya Fastovets &lt;<a href=3D"mailto:ilya@laudando.com">ily=
+a@laudando.com</a>&gt;; Carl Schroedl &lt;<a href=3D"mailto:carl@laudando.c=
+om">carl@laudando.com</a>&gt;<br>
+<b>Subject:</b> RE: ROM - L&amp;A NRE for FPGA SmartStick Gen. 6</span> <o:=
+p></o:p></p>
+<div>
+<p class=3D"MsoNormal">&nbsp;<o:p></o:p></p>
+</div>
+</div>
+<div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:11.0pt">Chris,</span><o:p=
+></o:p></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:11.0pt">Could you please =
+elaborate on the reason for changing from Orin NX to an AMD solution? What =
+are the pros and cons of the two?</span><o:p></o:p></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:11.0pt">&nbsp;</span><o:p=
+></o:p></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:11.0pt">To confirm my und=
+erstanding of the options below, #3 is for Corteva supplying all hardware a=
+nd L&amp;A supplying software and support? #4 would include L&amp;A designe=
+d and built hardware (x150), software, and support?</span><o:p></o:p></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:11.0pt">&nbsp;</span><o:p=
+></o:p></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:11.0pt">Thank you,</span>=
+<o:p></o:p></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:11.0pt">&nbsp;</span><o:p=
+></o:p></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:11.0pt">Jeff Wille</span>=
+<o:p></o:p></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:11.0pt">&nbsp;</span><o:p=
+></o:p></p>
+<div style=3D"border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0in =
+0in 0in">
+<p class=3D"xxmsonormal"><b><span style=3D"font-size:11.0pt">From:</span></=
+b><span style=3D"font-size:11.0pt"> Chris Laudando &lt;<a href=3D"mailto:ch=
+ris@laudando.com">chris@laudando.com</a>&gt;
+<br>
+<b>Sent:</b> Wednesday, September 25, 2024 10:29 AM<br>
+<b>To:</b> Linares, Julien &lt;<a href=3D"mailto:julien.linares@corteva.com=
+">julien.linares@corteva.com</a>&gt;; Wille, Jeff &lt;<a href=3D"mailto:jef=
+f.wille@corteva.com">jeff.wille@corteva.com</a>&gt;<br>
+<b>Cc:</b> <a href=3D"mailto:matt@obtechnic.com">matt@obtechnic.com</a>; Ti=
+m Doctor &lt;<a href=3D"mailto:tim@laudando.com">tim@laudando.com</a>&gt;; =
+Kyle Wells &lt;<a href=3D"mailto:kyle@laudando.com">kyle@laudando.com</a>&g=
+t;; Jagennath Hari &lt;<a href=3D"mailto:hari@laudando.com">hari@laudando.c=
+om</a>&gt;;
+ Steve Babin &lt;<a href=3D"mailto:steve@laudando.com">steve@laudando.com</=
+a>&gt;; Ilya Fastovets &lt;<a href=3D"mailto:ilya@laudando.com">ilya@laudan=
+do.com</a>&gt;; Carl Schroedl &lt;<a href=3D"mailto:carl@laudando.com">carl=
+@laudando.com</a>&gt;<br>
+<b>Subject:</b> [EXTERNAL] ROM - L&amp;A NRE for FPGA SmartStick Gen. 6</sp=
+an><o:p></o:p></p>
+</div>
+<p class=3D"xxmsonormal">&nbsp;<o:p></o:p></p>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">Hi Julien &amp; Jeff,</span><o:p></o:p>=
+</p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">&nbsp;</span><o:p></o:p></p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">Here is a rough order of magnitude budg=
+et for the development of an FPGA-based solution for your next generation S=
+martStick. It's coming in higher than I hoped,
+ but it captures everything for the 7-year program life. In review, the opt=
+ions are:</span><o:p></o:p></p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">&nbsp;</span><o:p></o:p></p>
+</div>
+<p class=3D"xxmsonormal" style=3D"margin-left:57.0pt;text-indent:-.25in"><s=
+pan style=3D"font-size:12.0pt;font-family:&quot;Aptos&quot;,sans-serif;colo=
+r:black">1.</span><span style=3D"font-size:7.0pt;font-family:&quot;Times Ne=
+w Roman&quot;,serif;color:black">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span><span style=3D"font-size:12.0pt;font-family:&quot;Aptos&quot;,sans-s=
+erif;color:black">$7.5M to lease AgCeption Cortex (5-years)</span><o:p></o:=
+p></p>
+<p class=3D"xxmsonormal" style=3D"margin-left:57.0pt;text-indent:-.25in"><s=
+pan style=3D"font-size:12.0pt;font-family:&quot;Aptos&quot;,sans-serif;colo=
+r:black">2.</span><span style=3D"font-size:7.0pt;font-family:&quot;Times Ne=
+w Roman&quot;,serif;color:black">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span><span style=3D"font-size:12.0pt;font-family:&quot;Aptos&quot;,sans-s=
+erif;color:black">$6M to buy + license Cortex (5-years)</span><o:p></o:p></=
+p>
+<p class=3D"xxmsonormal" style=3D"margin-left:57.0pt;text-indent:-.25in"><s=
+pan style=3D"font-size:12.0pt;font-family:&quot;Aptos&quot;,sans-serif;colo=
+r:black">3.</span><span style=3D"font-size:7.0pt;font-family:&quot;Times Ne=
+w Roman&quot;,serif;color:black">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span><span style=3D"font-size:12.0pt;font-family:&quot;Aptos&quot;,sans-s=
+erif;color:black">$4.5M for L&amp;A NRE on COTS edge computer (5-years)</sp=
+an><o:p></o:p></p>
+<p class=3D"xxmsonormal" style=3D"margin-left:57.0pt;text-indent:-.25in"><s=
+pan style=3D"font-size:12.0pt;font-family:&quot;Aptos&quot;,sans-serif;colo=
+r:black">4.</span><span style=3D"font-size:7.0pt;font-family:&quot;Times Ne=
+w Roman&quot;,serif;color:black">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span><span style=3D"font-size:12.0pt;font-family:&quot;Aptos&quot;,sans-s=
+erif;color:black">$3-3.5M for L&amp;A NRE for the &quot;correct&quot; FPGA =
+solution (7-Years)</span><o:p></o:p></p>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">&nbsp;</span><o:p></o:p></p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">We would solidify the budget within the=
+ first 3 weeks of work (Phase 1) after research &amp; defining the engineer=
+ing requirements with Jeff, et al. Important to note
+ that the bulk of the costs for this option are incurred in year 1 &amp; 2.=
+ Not sure if that jives with your cost reduction mandate.</span><o:p></o:p>=
+</p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">&nbsp;</span><o:p></o:p></p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">Jeff - here are two links to the FPGA d=
+ev. board (Linux based) and 12X channel GMSL2 daughter board we've selected=
+. Our plan seeks to get the firmware &amp; software
+ going ASAP, then cost reduce after we deploy the PoC's in 2025 ahead of a =
+full 2026 rollout:</span><o:p></o:p></p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">&nbsp;</span><o:p></o:p></p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black"><a href=3D"https://urldefense.proofpoin=
+t.com/v2/url?u=3Dhttps-3A__urldefense.com_v3_-5F-5FHttps-3A_www.xilinx.com_=
+products_boards-2Dand-2Dkits_zcu106.html-5F-5F-3B-21-21Eq8rgdkfa9r-5FyJvCTg=
+-21y39A0ITpWR-5FQudwVy8pf8lmL-5FR7FLr17wO2coHM9kEgyQ-2Dx9bFeXAOI2pRhgyBE55D=
+lT0if4foUeipHY4A-24&amp;d=3DDwMFaQ&amp;c=3DeuGZstcaTDllvimEN8b7jXrwqOf-v5A_=
+CdpgnVfiiMM&amp;r=3D5JZmaWFVAQlyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&amp;m=3DJKG=
+gmNqBy4eepxpICNBqpXVPmZ1ofYJXViF6MFmaT_17Q6SU6it30TcakhM7dNFw&amp;s=3DFnyx2=
+zyeo50lOsyunT4EjmQaz_VL0T_cf6HyqvLEjog&amp;e=3D">Https://www.xilinx.com/pro=
+ducts/boards-and-kits/zcu106.html</a>&nbsp;</span><o:p></o:p></p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">&nbsp;</span><o:p></o:p></p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black"><a href=3D"https://urldefense.proofpoin=
+t.com/v2/url?u=3Dhttps-3A__urldefense.com_v3_-5F-5Fhttps-3A_www.xilinx.com_=
+products_boards-2Dand-2Dkits_1-2D1jxwps6.html-5F-5F-3B-21-21Eq8rgdkfa9r-5Fy=
+JvCTg-21y39A0ITpWR-5FQudwVy8pf8lmL-5FR7FLr17wO2coHM9kEgyQ-2Dx9bFeXAOI2pRhgy=
+BE55DlT0if4foXXLpcEUw-24&amp;d=3DDwMFaQ&amp;c=3DeuGZstcaTDllvimEN8b7jXrwqOf=
+-v5A_CdpgnVfiiMM&amp;r=3D5JZmaWFVAQlyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&amp;m=
+=3DJKGgmNqBy4eepxpICNBqpXVPmZ1ofYJXViF6MFmaT_17Q6SU6it30TcakhM7dNFw&amp;s=
+=3DPnUycxuHecfB_lsZ6kuzYpM2xWMOB7CW8b6ENAEihj4&amp;e=3D">https://www.xilinx=
+.com/products/boards-and-kits/1-1jxwps6.html</a></span><o:p></o:p></p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">&nbsp;</span><o:p></o:p></p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">Thoughts?&nbsp;</span><o:p></o:p></p>
+</div>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:12.0pt;font-family:&quot;=
+Aptos&quot;,sans-serif;color:black">&nbsp;</span><o:p></o:p></p>
+</div>
+<div id=3D"x_x_Signature">
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black">&nbsp;&nbsp; Chris Laudando</span><o:p></o:p></p>
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black">&nbsp;&nbsp; President</span><o:p></o:p></p>
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black">&nbsp;&nbsp; 310-968-1178</span><o:p></o:p></p>
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black"><img border=3D"0" width=3D"196" height=3D"30" style=3D"wid=
+th:2.0416in;height:.3166in" id=3D"x_x_Picture_x0020_1" src=3D"cid:image001.=
+png@01DB10AF.423D5AC0"></span><o:p></o:p></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:11.0pt">&nbsp;</span><o:p=
+></o:p></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
+
+--_000_SA1PR17MB481857535346A4CDEF9C3DD39C6B2SA1PR17MB4818namp_--
+
+--_004_SA1PR17MB481857535346A4CDEF9C3DD39C6B2SA1PR17MB4818namp_
+Content-Type: image/png; name="image001.png"
+Content-Description: image001.png
+Content-Disposition: inline; filename="image001.png"; size=14375;
+	creation-date="Fri, 27 Sep 2024 14:31:27 GMT";
+	modification-date="Fri, 27 Sep 2024 14:31:27 GMT"
+Content-ID: <image001.png@01DB10AF.423D5AC0>
+Content-Transfer-Encoding: base64
+Content-length: 19488
+
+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
+AAAASUVORK5CYII=
+
+--_004_SA1PR17MB481857535346A4CDEF9C3DD39C6B2SA1PR17MB4818namp_--

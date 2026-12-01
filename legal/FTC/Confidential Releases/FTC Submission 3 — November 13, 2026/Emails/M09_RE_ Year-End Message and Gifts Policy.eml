@@ -1,0 +1,992 @@
+Received: from SA1PR12MB7102.namprd12.prod.outlook.com (2603:10b6:806:29f::13)
+ by MW6PR12MB8913.namprd12.prod.outlook.com with HTTPS; Thu, 9 Jan 2025
+ 11:11:40 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=fail;
+ b=wVw2U5MGcB1OQfmXtW8SB4vuWJWLsS7mM83AL3gmXwsHgFjVZ/mSMd73hIbREGvc64IDmgmAGat7N514SE0jgvn70S9oBD3DMVSpEY2LAlkDh8FH8St91k97X/xzNm1CkRxpVjxMezeRSUWuVmb8XhhxRW6rMKvlG+bv1BWG0xkB/MXMD8EOWpFjFZT3kP2REmmkQGLt/P3YpBK6m3PFKNZmOJyIxJuWNKvaoSxROxkiU+GC0upD0IEhGUUbjflAXKEIWeRZ6M6g0GcHCswRoPZcI66p02ZVWCcjTt7hNFT4xr97BhjNSNB0wc4nUO9kWFw7K1X9Sf864aQ8LBJGnA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xU8l+RcC8FtkxqaJFdi6hJT6P5qFY2ucMq0HUkC0Gns=;
+ b=NkpCJbwPZbGwl/Ve5thYvv5dSBC6IFkvac12WGQTEOi/5sNqeKs4CZJIIPmsFNAj1bWu6LuZ+iMm/omZdGvqCPlf1FGwFQ6YjJWbE6NfEiqJJsAJPNTozVV8k/EW4RnmtJV0909rIZpC10UZFm+MPrKl9UrruuWJiMSCZ2tLrqwXQJp/iJjmF+MYnjHvFi+9zJlZAD7PBn+pZA/tpaRA1MYhV+ZmR6W1uLeIhp+lFrzJxTsiat6KbbnAqfhMhRTBSONEz7MaIOKYHwVKS0rmTLzyqg6z0fXumakqdNxA2QfwYD4Co5sIZ6GSxgDY0ogKbm8azHJUis9oBBBYQ5JUdQ==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=softfail (sender ip
+ is 67.231.154.164) smtp.rcpttodomain=laudando.com smtp.mailfrom=corteva.com;
+ dmarc=fail (p=reject sp=reject pct=100) action=oreject
+ header.from=corteva.com; dkim=fail (body hash did not verify)
+ header.d=corteva.com; dkim=fail (body hash did not verify)
+ header.d=corteva.com; arc=fail (47)
+Received: from CH3P220CA0027.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:1e8::25)
+ by SA1PR12MB7102.namprd12.prod.outlook.com (2603:10b6:806:29f::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8293.16; Thu, 9 Jan
+ 2025 11:11:38 +0000
+Received: from CH1PEPF0000AD76.namprd04.prod.outlook.com
+ (2603:10b6:610:1e8:cafe::ab) by CH3P220CA0027.outlook.office365.com
+ (2603:10b6:610:1e8::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.16 via Frontend Transport; Thu,
+ 9 Jan 2025 11:11:37 +0000
+Authentication-Results: spf=softfail (sender IP is 67.231.154.164)
+ smtp.mailfrom=corteva.com; dkim=fail (body hash did not verify)
+ header.d=corteva.com;dmarc=fail action=oreject
+ header.from=corteva.com;compauth=none reason=451
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ corteva.com discourages use of 67.231.154.164 as permitted sender)
+Received: from dispatch1-us1.ppe-hosted.com (67.231.154.164) by
+ CH1PEPF0000AD76.mail.protection.outlook.com (10.167.244.53) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.20.8335.7
+ via Frontend Transport; Thu, 9 Jan 2025 11:11:37 +0000
+Authentication-Results-Original: ppe-hosted.com; spf=pass
+ smtp.mailfrom=corteva.com; dkim=pass header.d=corteva.com header.s=pps1;
+ dkim=fail header.d=corteva.com header.s=selector1; dmarc=pass
+ header.from=corteva.com header.policy=none; 
+X-Virus-Scanned: Proofpoint Essentials engine
+Received: from mx0a-0024af01.pphosted.com (mx0a-0024af01.pphosted.com [148.163.149.140])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 7B722B8006A
+	for <chris@laudando.com>; Thu,  9 Jan 2025 11:11:34 +0000 (UTC)
+Received: from pps.filterd (m0101478.ppops.net [127.0.0.1])
+	by mx0a-0024af01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 5099tukt024898
+	for <chris@laudando.com>; Thu, 9 Jan 2025 06:11:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=corteva.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps1; bh=XT5MHjP2s4Uu1seKTS+K4k6++0NlR
+	TyGFpQG7CGFTRo=; b=XwBScxs/yyiCq4sP7gBaw5hGgBWMU9w8Vq5mdb53Pqha2
+	RYaK4TQ+IPZR8p8yrr4OnmO71rlbOdputD5tDMRt70tPUujAGOhgk4x7AppAgH5/
+	/HSdc71r86PoPl/nBZY8SnswyzSNj5VkLhTGHCvGDNrfPLxt2U5Jl7IZvoYAcnep
+	+/fIXv7pJkYh6C947G9HVpfowmDY1W8hg+6Rscl77avMHyFI5abKlSv6bAzUyF1s
+	bd1pD5Orj0kXyJtiVb5ZP9kTIKE8kNML69b1olxY09OCXvEKbe1qbUNmIZhE7fjh
+	mdGK/4Fy2gah6jp/xC7C60q41WrBj57sL6HfAE8Pg==
+Received: from nam10-mw2-obe.outbound.protection.outlook.com (mail-mw2nam10lp2049.outbound.protection.outlook.com [104.47.55.49])
+	by mx0a-0024af01.pphosted.com (PPS) with ESMTPS id 442c7k88ur-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+	for <chris@laudando.com>; Thu, 09 Jan 2025 06:11:32 -0500 (EST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fsi1zOUF6XxJLiW8hjc8nlj2BDKjIJKc/7Q2vLtxoHXMlHpmMuvSc0OAzGMoB1H6r7To44IhY0MUVxjFRjr1fJKV+LmgcY6/VbLpBmhJ38sny42yCbgewIWak1FmnsZ7DXG7AeJ/Od6d9RMqpxXoWTZWcKgwLNPLrK8SJafff29YrFORtNsXwEjQNwYygP1aroQXuT9kKZ48lCe/icUnIoB5dnjqqbA6oZ9CUIanu5pdhCs3dkNS8WYHczr/o1HlC66NJG3OK0wpOWttqSoQWF2dSGaiAk1sz/OnYFO+w72ZwqTEjDgxr1e3xz6a2t3aUzMk1Wup7TsSizCPc9rGgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ehz8Aeo8XK41WMFeAsR/xAb0eyPvtz8dM/2kr8lgi3Y=;
+ b=v/M/LO9fYWhl1fAbQjuooPHwXv2yg6TXG2T1Ru2Sj5Of0O/Z6PqsZDozTvBEf+00lCQi8iF1TQJ/z7HeGduA00VQ9+T3NSbXRdWpbh9s+nUG/HbrOVQiNw7Ld8zzzoU5DqNkE0P0lBGQP+3I9TBsDLrRgvUpG2NBbBq758HWMXtQEUFqDqonORJTZtP6vLe5xJXszTEys0GIFNibmrewgrtJW1o+vU43wBGLKdQhVhTmUi9j1+0ZR2XSPw5W59vrbqFbo73RQVYIk2ImZe+iggy0xZO1dPjQKiml8bS2W5OcD++bOIW+KdPCwESAZPDFAODWQz/GRxnyasOGXwwQ6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=corteva.com; dmarc=pass action=none header.from=corteva.com;
+ dkim=pass header.d=corteva.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=corteva.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ehz8Aeo8XK41WMFeAsR/xAb0eyPvtz8dM/2kr8lgi3Y=;
+ b=HBFOKqZPHbJaFCzA5eiybzKGMKC2lKcuDwDoWhPuxeeaWyotZTXU99ohfLBOoeEiKwSjOkiRM5dRZ4Os4y5hPaBib13avxrhFvA4T4iIgybTSDlq2M6ZW7uoVemDQR/x1/B1MdnYm0ko/n3C5dcMD5/0oGxSP9UYZtnm5sJoMjp61PUv3/rkWYPcl5qMtr4O+X2iBc+ZBXFUi5Ie4IB8wk3cn2gRWARL4JrPHeIPKQ0EwErFURQ686T+jhS5h767jLOTU6wlRpEmBZol8fyJmdsXBMSCBdORDb9BeiJm7vJ0y1Y0r7BVibXUPluCGUfGbRGUl8A2UZ8yLYYSSsLq0g==
+Received: from SA1PR17MB4818.namprd17.prod.outlook.com (2603:10b6:806:19d::15)
+ by DM6PR17MB3835.namprd17.prod.outlook.com (2603:10b6:5:257::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8335.12; Thu, 9 Jan
+ 2025 11:11:29 +0000
+Received: from SA1PR17MB4818.namprd17.prod.outlook.com
+ ([fe80::4de2:20d0:d623:3618]) by SA1PR17MB4818.namprd17.prod.outlook.com
+ ([fe80::4de2:20d0:d623:3618%7]) with mapi id 15.20.8335.011; Thu, 9 Jan 2025
+ 11:11:29 +0000
+From: "Linares, Julien" <julien.linares@corteva.com>
+To: Chris Laudando <chris@laudando.com>
+CC: "Wille, Jeff" <jeff.wille@corteva.com>
+Subject: RE: Year-End Message and Gifts Policy
+Thread-Topic: Year-End Message and Gifts Policy
+Thread-Index: AdtVFxt0l/8e/011RVWTzrBE3qJqCAGhWSf4AbqSg+A=
+Date: Thu, 9 Jan 2025 11:11:29 +0000
+Message-ID: <SA1PR17MB48184F9E2258FAA2142F8DF59C132@SA1PR17MB4818.namprd17.prod.outlook.com>
+References: <SA1PR17MB4531AF34FEC4988BBCFE2372B6022@SA1PR17MB4531.namprd17.prod.outlook.com>
+ <MW6PR12MB89139E0E4072F7B1353EB6B5CE0A2@MW6PR12MB8913.namprd12.prod.outlook.com>
+In-Reply-To: <MW6PR12MB89139E0E4072F7B1353EB6B5CE0A2@MW6PR12MB8913.namprd12.prod.outlook.com>
+Accept-Language: en-US
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-traffictypediagnostic: SA1PR17MB4818:EE_|DM6PR17MB3835:EE_|CH1PEPF0000AD76:EE_|SA1PR12MB7102:EE_|MW6PR12MB8913:EE_
+X-MS-Office365-Filtering-Correlation-Id: 07757a5a-a5b9-4e3a-e3f8-08dd309e62b9
+x-ld-processed: 3e20ecb2-9cb0-4df1-ad7b-914e31dcdda4,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|376014|1800799024|366016|7053199007|8096899003|38070700018;
+X-Microsoft-Antispam-Message-Info-Original: =?us-ascii?Q?enjDxhiYAls5LqnmY6aNDvFOapVottCgFX8XJE4/bNtupG7/LK/79tbUNrix?=
+ =?us-ascii?Q?ILV7PYg50LFCUefXJykV2kWofz9/uCz/RXd2VORAbZ8HF+TzN2oXcfzhaf3Z?=
+ =?us-ascii?Q?qASZfVG8NNnJtJDkV5F3keqJxUS8Xg6gorW2B3kI4ck1mcbCTBgT058dFEth?=
+ =?us-ascii?Q?gTMrb/GpAvJovHoM0FlKoIk9bW/L4VdMdIsDuRXGxoAV73IqrlzptEPA89pg?=
+ =?us-ascii?Q?Rx449wrSkoPHg4xan8/6uc8ZIwJojKoSUTpJ5qvmhHpVYwgIXQ6JBHv9cj3a?=
+ =?us-ascii?Q?ef3QUki8IpkmV4U3a8L61dT0Zr9ijSEAKRKUE1Nla/8mrILKLluUPHaRhv4B?=
+ =?us-ascii?Q?d9ZEbacgsBVFByqnK3zXnEGCyDeoo6sXKSEmrGQyxDLRNE1yVj09xrqSWtNY?=
+ =?us-ascii?Q?S9QrHQbfGXk0/+wHhgFie6bHFgaPD/tSYfujv2775GzrmhIpUU7V8jJWD+2B?=
+ =?us-ascii?Q?QvL8CNT8Y6BmHfjAUgIOkKZ/0O7SwBiAiCZ0+zkWEKmMow67Hyd2rEFF7sxK?=
+ =?us-ascii?Q?l1rY0rm+Z++PGjhQE17M/Eyit0uab+M6sLt3DMCdKHZnZ2dopI9yZ+iKXk/k?=
+ =?us-ascii?Q?YConCw44rImBqzE1qv6yoS8FJdpItQHZZPp61sSVuoTc/ZDZZkk+U2jASDF/?=
+ =?us-ascii?Q?6paSgvBk8c3bC8mOsQ6fKGZzpnrwmzIgvMzYybY0kCLM6y6//uTku6qgRnGt?=
+ =?us-ascii?Q?CTsZ9M2X2bJDqZT2WZMH/tWDGSzkcc4VCoi7vDB1bkUIrWv8569qj78i/ZfQ?=
+ =?us-ascii?Q?dO4DDrA5BTzadoAOo4chBVY3v0PlmNdFhlrl0UTbX2+m6zsmxsBzGy0i6cSB?=
+ =?us-ascii?Q?9dsqMfmoN0oiXkfzIN3yR+CXy5njdBQ4PTl4fGFMruAQOdiCvyowBlFJKQpL?=
+ =?us-ascii?Q?C25MjzoTk3KFOZiG/z04ttB2pPqjbc0gicV4tPo1G7+vHTpbsMV7cKSWlMk8?=
+ =?us-ascii?Q?/XM9f2q68Uz2AWUKlVQGM7xHqjgyLnyTP9RCLXFIqEos40iIVcbfzI8pYxwN?=
+ =?us-ascii?Q?ltIfGc3TfJ7CRTW7kiEfSBpTTGiFG7yKhuN0S9xML9sKgCytNZut7iNfV41d?=
+ =?us-ascii?Q?IN8UkWcUSe2TTsI9zGVUKZFjco4krePQFO72pqL8fEw/OpgVKuGtfWkn95k6?=
+ =?us-ascii?Q?JmhYIBbsjbasa/TGFmC7lpEw88W58VTpxhOhi5yBtQ++U/tZ08JqgMJCYgtj?=
+ =?us-ascii?Q?OigWADaOYKSwp5GzQaS3IMzJ13BB5Kb5irGTEpPGZ6J0dcbmLQ+mGd/yraZZ?=
+ =?us-ascii?Q?1uWhWYp6fDfsSqjh01yhJB3B3aToIXgtokRT/nXVdX4LIPaUd9qdx76tYH+Q?=
+ =?us-ascii?Q?3V8jlZSv/Jx9MnEAmE1fWp29bVv34vhPtDaO4W6V5d+6fTft0BipwqML3mYA?=
+ =?us-ascii?Q?cLjf7JVgz4sDrzzUsP+kE6W2ZzWk6lkShW9j2JJFbg5OM9qYIZXsXMAVLQyW?=
+ =?us-ascii?Q?fABjeJ8G5fVKrvN9c4FtvfVf2z6OBT86?=
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR17MB4818.namprd17.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(7053199007)(8096899003)(38070700018);DIR:OUT;SFP:1101;
+Content-Type: multipart/related;
+	boundary="_005_SA1PR17MB48184F9E2258FAA2142F8DF59C132SA1PR17MB4818namp_";
+	type="multipart/alternative"
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR17MB3835
+X-Proofpoint-ORIG-GUID: Zr1c8j2XEnLBZiDrDMG61QO5dJlXdqGR
+X-Proofpoint-GUID: Zr1c8j2XEnLBZiDrDMG61QO5dJlXdqGR
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1051,Hydra:6.0.680,FMLib:17.12.62.30
+ definitions=2024-10-05_02,2024-10-04_01,2024-09-30_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 lowpriorityscore=0 mlxlogscore=999
+ bulkscore=0 mlxscore=0 adultscore=0 spamscore=0 impostorscore=0
+ clxscore=1015 phishscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.19.0-2411120000 definitions=main-2501090089
+X-MDID: 1736421095-OUfV--fYNXw3
+X-MDID-I: us4;at1;1736421095;OUfV--fYNXw3;<prvs=3104e370cd=julien.linares@corteva.com>;2fc311a4bf4fd341f9c7c36a3815e914
+X-PPE-TRUSTED: V=1;DIR=IN;
+Return-Path: prvs=3104e370cd=julien.linares@corteva.com
+X-MS-Exchange-Organization-ExpirationStartTime: 09 Jan 2025 11:11:37.5794
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: 07757a5a-a5b9-4e3a-e3f8-08dd309e62b9
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: b756035b-e2a6-4903-9243-45f492d26789:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: CH1PEPF0000AD76.namprd04.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Exchange-Organization-AuthSource: CH1PEPF0000AD76.namprd04.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id-Prvs: 6fae182d-cc6f-46f2-3f6d-08dd309e5e0e
+X-MS-Exchange-Organization-SCL: 1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|35042699022|4076899003|7053199007|8096899003;
+X-Forefront-Antispam-Report: CIP:67.231.154.164;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:dispatch1-us1.ppe-hosted.com;PTR:dispatch1-us1.ppe-hosted.com;CAT:NONE;SFS:(13230040)(35042699022)(4076899003)(7053199007)(8096899003);DIR:INB;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Jan 2025 11:11:37.3294
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07757a5a-a5b9-4e3a-e3f8-08dd309e62b9
+X-MS-Exchange-CrossTenant-Id: b756035b-e2a6-4903-9243-45f492d26789
+X-MS-Exchange-CrossTenant-AuthSource: CH1PEPF0000AD76.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7102
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:03.4913019
+X-MS-Exchange-Processed-By-BccFoldering: 15.20.8314.018
+X-Message-Flag: Flag for follow up
+X-Microsoft-Antispam-Mailbox-Delivery:
+	ucf:0;jmr:0;auth:0;dest:I;ENG:(910001)(944506478)(944626604)(920097)(930097)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?OXp4bCtFZERGQVdoMWJSYUFhUnM2VzdqbHl1aFg4UXhHRmRIRXFJcjRzSHV3?=
+ =?utf-8?B?c3JGNGdNNW9TY1lZbmFBdzBaaHkzMHJkVDVIdThyT1Y0elVXeGhtV2wwdTR3?=
+ =?utf-8?B?VS9Ud1J6OGpSTytwTEhGWmkxWXFpbWg5OTY2OElSbUxjMnA3YkxlQ0UvTENz?=
+ =?utf-8?B?M1ZrVUo5NE85RllueFlUV1d2T0h3MkJTMW1RVDMrdzZuSzc0NzcyVEU3Snpj?=
+ =?utf-8?B?VlY0VnVwektRZGUramhGRm1VTnpOZ2tpdVJ6WjdmaDNmbk9hOFlYQ0RzR2ly?=
+ =?utf-8?B?V25zNUtGOWJ2M0tVNUw5UGZXVFBNZDBuSWVHZDVBVDhJWGxFQTBweFd2NElp?=
+ =?utf-8?B?VlBXbXFzeG5mZ0hCZFplZE9sbGVwV0RiajV3M3F5YUEwNlhwaGl2OGI0ejls?=
+ =?utf-8?B?SUlkR082dGZ5cWp3OWtzWVByVk40SVJzN0hBYW9XR1A0T3VhaGwxaHpGdFdp?=
+ =?utf-8?B?L2lIWnJmdWY1bGpGMW1RQldMZzB1SEtYekFYVjRYbTBpcDFrdWQ5TVUvYWlZ?=
+ =?utf-8?B?WkdjdUpzMkNjSzh4MVNxNTRKdTJYUDJuNWlXWGY0c1F2dGNManVrMTRHeGpK?=
+ =?utf-8?B?c3paWDJtK2twZnNsSGdicWViU2YvNnlQd2kxK1F1RXBobHh5UUlhM2pGc0c0?=
+ =?utf-8?B?bjMwVG1LazdVaU5KWHlPUDcvTFUya2RPaC9vRlEyYmNTQzZHZ0RsNXdEQ0lQ?=
+ =?utf-8?B?OE12SUhZdnFIV1JQMWJ5MTJxMTVSLzFNUW5ZL2FGTU1kZW02OElYQVEzZkVh?=
+ =?utf-8?B?NWFsQllhTDdWeVNudGpwMmVYcWEwbUo0aG9TOUs1ci9DTTNlRTFWY3hsTTA3?=
+ =?utf-8?B?VkpFU3JuR1c4V1ozdGpUazAyZ1piQmRyOURyZGh4VjNxUjBlU0UxYjllaDV6?=
+ =?utf-8?B?eUZHRFNZQ2ZoSjVNRnZOK21QTTBheWhPOXI0ZWlkdnV3enlqK3BVQWZoVVJR?=
+ =?utf-8?B?c1B4STNIelg4M0VFbU1TM0swSmh6SHpxTUx0QWZ0bm9GTXZ4WktCb1o0eGN3?=
+ =?utf-8?B?eE9KR1E4dVNLSTFCcmVWNWsrc0FlWGZMNTJTdHlnN1FYMWp1U0s1czFNdFBY?=
+ =?utf-8?B?NEQwSFR4dEgxNmJGa1I0cE9PYVpTSG9jRkNEUUQ5alVvU3JTRmVMSkViOUkw?=
+ =?utf-8?B?RzNVTmFtbHNGSVVRWmdmSGd3eFFIWGZVdStLNkg5SUZjZkpQVFdvYU5mRzRy?=
+ =?utf-8?B?TkMwUmFyZDkwM3FlaS9iV2tCM29SWmp4ajJJVTh2eGJlTFVtSGIwL2M0b3JT?=
+ =?utf-8?B?T0IwT1F0bUVid3M5bzRJZ2JZV2N6OVYzTEhrck1TZjc5NHNCVmlWeHJPc1RN?=
+ =?utf-8?B?ckxvUnBteWNudFI2S3piZENQRnNTbjJJdUhlTjVvY2U1WEVHVHF5UkNrRHpN?=
+ =?utf-8?B?S1BEaTR1emxrZ2QrdWN3dFcxV0JkV0huS0haaHFLMTQ5dytvNzk0SzdSK0pO?=
+ =?utf-8?B?aFNjNU05dFllQXBhR2ZUQnYzcjg2VlI4SWY3U0VJai80SnBXS1AwQVk1T0N4?=
+ =?utf-8?B?cVhLUkFqM3Q5MGFVS0VCdmRmVHJsRXZqeE96U3hLVnJGbUp5b3VValErZmU3?=
+ =?utf-8?B?N0RvWC9jMEtLdTJ4MlhDR1ptS3Byc2V4SS9Sa2QxZzA0R1RNRXY3U1dtRWJG?=
+ =?utf-8?B?b01JbEYrd2YvTTdNMGxIOGU5T1lybWo3a3JyQWRxTWthR0lmRFpCUCswdStx?=
+ =?utf-8?B?LzRMQjB1TkoxR3k0VEdWa3oveENkQ2hwUmFzWTdzdDBOL1dkL2wvTDBJWWRE?=
+ =?utf-8?B?QzBTZWhuM0YvRVNMWDl0SWFNSG41bThFN2xNVmRNcVl5Vm5hWEtVai94NmhI?=
+ =?utf-8?B?WlhHbFRKZ0JPQzA5c2xxZ1dYc2g0TjQ0UGxMWG1VY2RqblBHcFl0RVR0T3o5?=
+ =?utf-8?B?VURkdGV3U21ZelFoaTh1SnZnWExQQnhEVFY5MFVmcUR3aGp6Q3F6TkZYMVBD?=
+ =?utf-8?B?VGZUcXAwUnpRWlhBZTIxdkllVER5YjYyV1ZMYTFsWCtBWS83K3ZjNHBTTmxY?=
+ =?utf-8?B?eTdsY1l5bEZ4WXZFLzJtUU5seUdHa1Q0WmgwMUhsU2pERnVDMDZEVEhHN1pB?=
+ =?utf-8?B?dDU1UXNMUGRkbXVDOWtmMDY1SUJoaDRyL3VHREU0TVhZMVRtVTN4VmRhTTVy?=
+ =?utf-8?B?UlR2KzBuZFkwV0NGRVBSOGhIRkZSbkliMDBlMTNhQSs2KzJpaUZ4VWV2ZHJw?=
+ =?utf-8?B?MkNYVU9xYy9IQWZ6R3V1T3N1Qlo4SEhMVlhGU1J4OTJKN1pocmI1NGRVeXYr?=
+ =?utf-8?B?N3FPK3h0SkxBaTJ4UzkvYXMwajEvYUFGWU1wUmtmZHZDMnIwWlh2N2E1MDRx?=
+ =?utf-8?B?UVdWcWV4b3NocFdOVnBRZ2hrVCtNbFRFTDhNejNRVHlTN1NlczQ2dzVBeVFK?=
+ =?utf-8?B?ZjlqdHJsWnRadDNvNW9RQmwyYW84aVgyRkNIMTR5TWRaMnJNR1d5MXVFRW1K?=
+ =?utf-8?B?WndjWkFlNGFZUWVaZEg2UUMzS2diN0ZnYUFwdWRhWVczbTQ5dmhiWHNBU28z?=
+ =?utf-8?B?bkVpR2h4Z1BxRzk2UnVBYjMxa3o1K2ZYMEtCZHMrRlRMUVdvUGxiam50SmNj?=
+ =?utf-8?B?cFI0aml6YlJpRkVaM045eWFtcUd0VGlOZDJISUZCVHBIbThnQ1Vha1BFRHZD?=
+ =?utf-8?B?VlJuZlBITnNwY0JSSkEvYk1Kb3NWaWdIUXAvYUFqd01OWHV5a0xRaVJCTTZI?=
+ =?utf-8?Q?ozCi?=
+MIME-Version: 1.0
+
+--_005_SA1PR17MB48184F9E2258FAA2142F8DF59C132SA1PR17MB4818namp_
+Content-Type: multipart/alternative;
+	boundary="_000_SA1PR17MB48184F9E2258FAA2142F8DF59C132SA1PR17MB4818namp_"
+
+--_000_SA1PR17MB48184F9E2258FAA2142F8DF59C132SA1PR17MB4818namp_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-length: 3094
+
+Hey Chris,
+
+I=E2=80=99d only have to decline if it was given to me personally.  If item=
+s are given to Corteva as trials then there is no conflict.  This rule is m=
+ainly intended to prevent vendors from giving employees personal gifts that=
+ may influence decision making beyond whether products are useful for Corte=
+va.
+
+Is this something we should discuss? I think there is still interest in the=
+ corn-o-scope for soy if that=E2=80=99s on the table on your end but I have=
+ not done the financial modeling yet to see what would be a fair price/what=
+ are break even point would be.
+
+Thanks,
+
+Julien
+
+From: Chris Laudando <chris@laudando.com>
+Sent: Tuesday, December 31, 2024 8:01 AM
+To: Linares, Julien <https://urldefense.proofpoint.com/v2/url?u=3Dhttp-3A__=
+julien.linares-40corteva.com&d=3DDwIFaQ&c=3DeuGZstcaTDllvimEN8b7jXrwqOf-v5A=
+_CdpgnVfiiMM&r=3D5JZmaWFVAQlyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&m=3DRuWVJrkH10=
+VvYrCxN39E7npeHLTqU5KMssEgXx7IkF9yZY_6PGTIzmunYKAu7HD5&s=3D1JzND0AOphIiIZgK=
+VKIZ5pXIZXpOi5WOGPlab_16whE&e=3D>
+Cc: Wille, Jeff <jeff.wille@corteva.com>
+Subject: [EXTERNAL] Fw: Year-End Message and Gifts Policy
+
+Hi Julien - If we gave you a (soy)Bean-o-Scope to trial in '25, would that =
+be considered a gift that you'd need to decline? Chris Laudando President 3=
+10-968-1178 From: SupplierPortal, Administrator <Supplier-Portal-Administra=
+tor@=E2=80=8Acorteva.=E2=80=8Acom>
+
+Hi Julien - If we gave you a (soy)Bean-o-Scope to trial in '25, would that =
+be considered a gift that you'd need to decline?
+
+
+   Chris Laudando
+
+   President
+
+   310-968-1178
+
+[cid:image001.png@01DB6244.2CB3A330]
+
+________________________________
+From: SupplierPortal, Administrator <Supplier-Portal-Administrator@corteva.=
+com<mailto:Supplier-Portal-Administrator@corteva.com>>
+Sent: Monday, December 23, 2024 12:46 AM
+Subject: Year-End Message and Gifts Policy
+
+
+[cid:image002.jpg@01DB6244.2CB3A330]
+
+
+
+
+
+December 23, 2024
+
+Dear valued supplier,
+
+Thank you for your support this past year. Together, we were able to contin=
+ue to support our farmer customers around the world.
+
+As we approach the holiday season, we would like to remind you about our Gi=
+fts and Entertainment Policy. We discourage suppliers from giving gifts, be=
+cause our associates must decline gifts or entertainment that could affect =
+or appear to affect our decisions. (=E2=80=9CEntertainment=E2=80=9D include=
+s meals and drinks, hospitality, travel, lodging, social events, etc.) Plea=
+se reference our Supplier Code of Conduct<https://urldefense.proofpoint.com=
+/v2/url?u=3Dhttps-3A__www.supplier-2Dcenter.corteva.com_supplier-2Dcode-2Do=
+f-2Dconduct.html&d=3DDwMFAg&c=3DeuGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM=
+&r=3D5JZmaWFVAQlyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&m=3Dhp9JglL3ikskjAdSxWce-Q=
+MQwplae6oX18iH6dh3WrQSvrshW4-OKKMD7M6BQV_7&s=3DKx9mbr4n0GviVyGeQjaqMu-1u-nY=
+NgVai9Xtkhllr4w&e=3D> for more details.
+
+If you have questions, please contact us at CGSC@corteva.com<mailto:CGSC@co=
+rteva.com> or contact your Corteva buyer.
+
+Wishing you a safe and happy holiday season!
+
+Regards,
+
+Global Procurement
+
+
+
+
+
+
+
+
+
+--_000_SA1PR17MB48184F9E2258FAA2142F8DF59C132SA1PR17MB4818namp_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-length: 10981
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40"><head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<!--[if !mso]><style>v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style><![endif]--><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+@font-face
+	{font-family:"Gotham Medium";
+	panose-1:0 0 0 0 0 0 0 0 0 0;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#0563C1;
+	text-decoration:underline;}
+p.xmsonormal, li.xmsonormal, div.xmsonormal
+	{mso-style-name:x_msonormal;
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:6.0pt;
+	margin-left:0in;
+	line-height:120%;
+	font-size:10.5pt;
+	font-family:"Calibri",sans-serif;}
+p.xmsoheader, li.xmsoheader, div.xmsoheader
+	{mso-style-name:x_msoheader;
+	margin:0in;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+p.xbodytxt, li.xbodytxt, div.xbodytxt
+	{mso-style-name:x_bodytxt;
+	margin-top:14.0pt;
+	margin-right:0in;
+	margin-bottom:6.0pt;
+	margin-left:0in;
+	line-height:120%;
+	font-size:10.5pt;
+	font-family:"Calibri",sans-serif;
+	color:#1A1918;}
+span.EmailStyle27
+	{mso-style-type:personal-reply;
+	font-family:"Aptos",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;
+	mso-ligatures:none;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-US" link=3D"#0563C1" vlink=3D"purple" style=3D"word-wrap:b=
+reak-word">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">Hey Chris,<o:p></o:=
+p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">I=E2=80=99d only ha=
+ve to decline if it was given to me personally.&nbsp; If items are given to=
+ Corteva as trials then there is no conflict.&nbsp; This rule is mainly int=
+ended to prevent vendors from giving employees personal
+ gifts that may influence decision making beyond whether products are usefu=
+l for Corteva.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">Is this something w=
+e should discuss? I think there is still interest in the corn-o-scope for s=
+oy if that=E2=80=99s on the table on your end but I have not done the finan=
+cial modeling yet to see what would be a fair
+ price/what are break even point would be.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">Thanks,<o:p></o:p><=
+/span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">Julien<o:p></o:p></=
+span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt"><o:p>&nbsp;</o:p></=
+span></p>
+<div style=3D"border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0in =
+0in 0in">
+<p class=3D"MsoNormal"><b><span style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif">From:</span></b><span style=3D"font-size:11.0pt;=
+font-family:&quot;Calibri&quot;,sans-serif"> Chris Laudando &lt;chris@lauda=
+ndo.com&gt;
+<br>
+<b>Sent:</b> Tuesday, December 31, 2024 8:01 AM<br>
+<b>To:</b> Linares, Julien &lt;julien.linares@corteva.com&gt;<br>
+<b>Cc:</b> Wille, Jeff &lt;jeff.wille@corteva.com&gt;<br>
+<b>Subject:</b> [EXTERNAL] Fw: Year-End Message and Gifts Policy<o:p></o:p>=
+</span></p>
+</div>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<div>
+<p class=3D"MsoNormal" style=3D"mso-line-height-alt:.75pt"><span style=3D"f=
+ont-size:1.0pt;color:white">Hi Julien - If we gave you a (soy)Bean-o-Scope =
+to trial in '25, would that be considered a gift that you'd need to decline=
+? Chris Laudando President 310-968-1178
+ From: SupplierPortal, Administrator &lt;Supplier-Portal-Administrator@</sp=
+an><span style=3D"font-size:1.0pt;font-family:&quot;Arial&quot;,sans-serif;=
+color:white">=E2=80=8A</span><span style=3D"font-size:1.0pt;color:white">co=
+rteva.</span><span style=3D"font-size:1.0pt;font-family:&quot;Arial&quot;,s=
+ans-serif;color:white">=E2=80=8A</span><span style=3D"font-size:1.0pt;color=
+:white">com&gt;<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal" style=3D"mso-line-height-alt:.75pt"><span style=3D"f=
+ont-size:1.0pt;color:white"><o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black">Hi Julien - If we gave y=
+ou a (soy)Bean-o-Scope to trial in '25, would that be considered a gift tha=
+t you'd need to decline?&nbsp;<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+</div>
+<div id=3D"Signature">
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black">&nbsp;&nbsp; Chris Laudando</span><span style=3D"font-size=
+:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black">&nbsp;&nbsp; President</span><span style=3D"font-size:11.0=
+pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black">&nbsp;&nbsp; 310-968-1178</span><span style=3D"font-size:1=
+1.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p><span style=3D"font-size:11.0pt;font-family:&quot;Gotham Medium&quot;,se=
+rif;color:black"><img border=3D"0" width=3D"196" height=3D"30" style=3D"wid=
+th:2.0416in;height:.3083in" id=3D"Picture_x0020_2" src=3D"cid:image001.png@=
+01DB6244.2CB3A330"></span><span style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+<div class=3D"MsoNormal" align=3D"center" style=3D"text-align:center">
+<hr size=3D"2" width=3D"98%" align=3D"center">
+</div>
+<div id=3D"divRplyFwdMsg">
+<p class=3D"MsoNormal"><b><span style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif;color:black">From:</span></b><span style=3D"font-=
+size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"> Suppli=
+erPortal, Administrator &lt;<a href=3D"mailto:Supplier-Portal-Administrator=
+@corteva.com">Supplier-Portal-Administrator@corteva.com</a>&gt;<br>
+<b>Sent:</b> Monday, December 23, 2024 12:46 AM<br>
+<b>Subject:</b> Year-End Message and Gifts Policy</span> <o:p></o:p></p>
+<div>
+<p class=3D"MsoNormal">&nbsp;<o:p></o:p></p>
+</div>
+</div>
+<div>
+<div>
+<p class=3D"xbodytxt" style=3D"margin-top:0in"><img border=3D"0" width=3D"2=
+45" height=3D"62" style=3D"width:2.55in;height:.6416in" id=3D"Picture_x0020=
+_1" src=3D"cid:image002.jpg@01DB6244.2CB3A330"><o:p></o:p></p>
+<p class=3D"xbodytxt"><b><span style=3D"font-size:11.0pt;line-height:120%;c=
+olor:windowtext">&nbsp;</span></b><o:p></o:p></p>
+<div align=3D"center">
+<table class=3D"MsoNormalTable" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" width=3D"100%" style=3D"width:100.0%;background:white">
+<tbody>
+<tr style=3D"height:30.0pt">
+<td style=3D"padding:0in 0in 0in 0in;height:30.0pt"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class=3D"xmsonormal" style=3D"margin:0in;line-height:normal"><span style=
+=3D"font-size:11.0pt">&nbsp;</span><o:p></o:p></p>
+<table class=3D"MsoNormalTable" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" style=3D"border-collapse:collapse">
+<tbody>
+<tr>
+<td width=3D"594" valign=3D"top" style=3D"width:445.5pt;padding:0in 5.4pt 0=
+in 5.4pt">
+<p class=3D"xmsoheader">December 23, 2024<o:p></o:p></p>
+</td>
+</tr>
+<tr>
+<td width=3D"594" valign=3D"top" style=3D"width:445.5pt;padding:0in 5.4pt 0=
+in 5.4pt">
+<p class=3D"xmsonormal" style=3D"margin-bottom:12.0pt;line-height:normal"><=
+span style=3D"font-size:10.0pt;font-family:&quot;Arial&quot;,sans-serif">De=
+ar valued supplier,<br>
+<br>
+Thank you for your support this past year. Together, we were able to contin=
+ue to support our farmer customers around the world.<br>
+<span style=3D"color:black;background:white"><br>
+As we approach the holiday season, we would like to remind you about our Gi=
+fts and Entertainment Policy. We discourage suppliers from giving gifts, be=
+cause our associates
+</span>must decline gifts or entertainment that could affect or appear to a=
+ffect our decisions. (=E2=80=9CEntertainment=E2=80=9D includes meals and dr=
+inks, hospitality, travel, lodging, social events, etc.) Please reference o=
+ur
+</span><a href=3D"https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__ww=
+w.supplier-2Dcenter.corteva.com_supplier-2Dcode-2Dof-2Dconduct.html&amp;d=
+=3DDwMFAg&amp;c=3DeuGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&amp;r=3D5JZma=
+WFVAQlyv9w7Hbxe4RAcYw0YDvikeUfIU96Dvj4&amp;m=3Dhp9JglL3ikskjAdSxWce-QMQwpla=
+e6oX18iH6dh3WrQSvrshW4-OKKMD7M6BQV_7&amp;s=3DKx9mbr4n0GviVyGeQjaqMu-1u-nYNg=
+Vai9Xtkhllr4w&amp;e=3D"><span style=3D"font-size:10.0pt;font-family:&quot;A=
+rial&quot;,sans-serif">Supplier
+ Code of Conduct</span></a><span style=3D"font-size:10.0pt;font-family:&quo=
+t;Arial&quot;,sans-serif"> for more details.
+<u><span style=3D"color:#0563C1"><br>
+</span></u><br>
+If you have questions, please contact us at </span><a href=3D"mailto:CGSC@c=
+orteva.com"><span style=3D"font-size:10.0pt;font-family:&quot;Arial&quot;,s=
+ans-serif">CGSC@corteva.com</span></a><span style=3D"font-size:10.0pt;font-=
+family:&quot;Arial&quot;,sans-serif"> or contact your Corteva
+ buyer.<br>
+<br>
+Wishing you a safe and happy holiday season!<br>
+<br>
+Regards,<br>
+<br>
+<b>Global Procurement</b></span><o:p></o:p></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class=3D"xmsonormal"><span style=3D"font-size:11.0pt;line-height:120%">&=
+nbsp;</span><o:p></o:p></p>
+<p class=3D"xmsonormal"><span style=3D"font-size:11.0pt;line-height:120%">&=
+nbsp;</span><o:p></o:p></p>
+<p class=3D"xmsonormal"><span style=3D"font-size:11.0pt;line-height:120%">&=
+nbsp;</span><o:p></o:p></p>
+<p class=3D"xmsonormal"><span style=3D"font-size:11.0pt;line-height:120%">&=
+nbsp;</span><o:p></o:p></p>
+</div>
+</div>
+</div>
+</body>
+</html>
+
+--_000_SA1PR17MB48184F9E2258FAA2142F8DF59C132SA1PR17MB4818namp_--
+
+--_005_SA1PR17MB48184F9E2258FAA2142F8DF59C132SA1PR17MB4818namp_
+Content-Type: image/png; name="image001.png"
+Content-Description: image001.png
+Content-Disposition: inline; filename="image001.png"; size=14375;
+	creation-date="Thu, 09 Jan 2025 11:11:29 GMT";
+	modification-date="Thu, 09 Jan 2025 11:11:29 GMT"
+Content-ID: <image001.png@01DB6244.2CB3A330>
+Content-Transfer-Encoding: base64
+Content-length: 19488
+
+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
+AAAASUVORK5CYII=
+
+--_005_SA1PR17MB48184F9E2258FAA2142F8DF59C132SA1PR17MB4818namp_
+Content-Type: image/jpeg; name="image002.jpg"
+Content-Description: image002.jpg
+Content-Disposition: inline; filename="image002.jpg"; size=6602;
+	creation-date="Thu, 09 Jan 2025 11:11:29 GMT";
+	modification-date="Thu, 09 Jan 2025 11:11:29 GMT"
+Content-ID: <image002.jpg@01DB6244.2CB3A330>
+Content-Transfer-Encoding: base64
+Content-length: 8951
+
+/9j/4AAQSkZJRgABAQEAkACQAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIf
+IiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7
+Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCABdAXADASIA
+AhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQA
+AAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3
+ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWm
+p6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEA
+AwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSEx
+BhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElK
+U1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3
+uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2aiii
+gCN/vDijAPaiTduGOlYmreLNM0VilxcCSXtFHyf/AK1Ci5Oy1IlJR1ehuA9qWuO03xnea5qIttN0
+0+Wp/eTSHhRXSX+pQaZaPcXcoREXLH1PtVunOLs1qTGrCSunoXaTvXF2fxL02aUpcwS265wGxkH6
+11FrqFvewia2uEkQ9GQ5onSnDWSCNWnLRMt4HenLjPFNTkc/hmnDrWd+xrqOooopgFFMz65wKTJP
+Tn36UASUUz5h70qk565oAdRSHp6U3J6jmgB9FMyeuOKTcSev9KAJKKRc96RjgUAOoqPJz1yv60+g
+BaKaD6H86aS2T39BQBJRTVOe+aWgBaKQk4OOtR5IGd2RQBLRTMnjnJpVORmgB1FNJxQSfXBoAdRT
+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
+
+--_005_SA1PR17MB48184F9E2258FAA2142F8DF59C132SA1PR17MB4818namp_--
